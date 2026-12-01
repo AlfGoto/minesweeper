@@ -67,7 +67,7 @@ export default function EndGameDialog({
           "flex w-fit flex-col items-center gap-5 rounded-xl pt-7 pb-6",
           // Signed-in players only see title, time and one button, so the dialog
           // gets more horizontal room to avoid feeling cramped.
-          isVisitor ? "px-6" : "px-12",
+          status === "authenticated" ? "px-12" : "px-6",
         )}
       >
         <DialogTitle className="text-2xl font-bold tracking-tight">{title}</DialogTitle>
