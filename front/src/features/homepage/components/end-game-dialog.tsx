@@ -62,7 +62,14 @@ export default function EndGameDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col items-center gap-5 rounded-xl px-6 pt-7 pb-6 w-fit">
+      <DialogContent
+        className={cn(
+          "flex w-fit flex-col items-center gap-5 rounded-xl pt-7 pb-6",
+          // Signed-in players only see title, time and one button, so the dialog
+          // gets more horizontal room to avoid feeling cramped.
+          isVisitor ? "px-6" : "px-12",
+        )}
+      >
         <DialogTitle className="text-2xl font-bold tracking-tight">{title}</DialogTitle>
         <DialogDescription asChild>
           <div className="flex flex-col items-center gap-0.5">
