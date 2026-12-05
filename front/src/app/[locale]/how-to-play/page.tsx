@@ -370,6 +370,10 @@ async function HowToPlayContent({ locale }: { locale: string }) {
             <QuickLink href="/" label={t("quickLinks.playGame")} />
             <QuickLink href="/skins" label={t("quickLinks.browseSkins")} />
             <QuickLink href="/players" label={t("quickLinks.leaderboard")} />
+            <QuickLink
+              href="/stats/leaderboard/monthly"
+              label={t("quickLinks.monthlyLeaderboards")}
+            />
             <QuickLink href="/stats" label={t("quickLinks.myStats")} />
             <QuickLink href="/map" label={t("quickLinks.sitemap")} />
             <QuickLink href="/reddit" label={t("quickLinks.about")} />

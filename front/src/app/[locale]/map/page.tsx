@@ -97,6 +97,10 @@ async function MapContent({ locale }: { locale: string }) {
           <QuickLink href="/" label={t("playGame")} />
           <QuickLink href="/skins" label={t("browseSkins")} />
           <QuickLink href="/players" label={t("leaderboard")} />
+          <QuickLink
+            href="/stats/leaderboard/monthly"
+            label={t("monthlyLeaderboards")}
+          />
           <QuickLink href="/stats" label={t("myStats")} />
           <QuickLink href="/how-to-play" label={t("howToPlay")} />
           <QuickLink href="/reddit" label={t("about")} />

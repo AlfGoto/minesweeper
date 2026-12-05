@@ -25,6 +25,12 @@ export async function Footer() {
         >
           {t("stats")}
         </Link>
+        <Link
+          href="/stats/leaderboard/monthly"
+          className="px-4 py-2 rounded-lg border border-border hover:border-green-400 hover:bg-green-50 transition-colors text-gray-700"
+        >
+          {t("leaderboards")}
+        </Link>
       </nav>
     </footer>
   );
