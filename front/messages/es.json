@@ -435,5 +435,13 @@
     "subtitle": "Guias, consejos y novedades sobre el juego.",
     "empty": "Aun no hay articulos. Vuelve pronto!",
     "playNow": "Jugar ahora"
+  },
+  "playCta": {
+    "ariaLabel": "Jugar al Buscaminas",
+    "pitch": "¿Listo para probar? Juega una partida ahora, gratis, sin descargas.",
+    "playNow": "Jugar ahora",
+    "signIn": "Iniciar sesión",
+    "helper": "Inicia sesión y cada partida entra en la clasificación mundial.",
+    "endPitch": "Ponlo en práctica"
   }
 }
