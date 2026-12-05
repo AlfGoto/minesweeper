@@ -63,22 +63,18 @@ export default async function BlogIndexPage({
   };
 
   return (
-    <>
+    <PageContainer
+      breadcrumbs={
+        <Breadcrumbs items={[{ label: "Minesweeper", href: "/" }, { label: t("title") }]} />
+      }
+      before={<PlayCtaBanner />}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
         }}
       />
-    <PageContainer
-      breadcrumbs={
-        <Breadcrumbs
-          className=""
-          items={[{ label: "Minesweeper", href: "/" }, { label: t("title") }]}
-        />
-      }
-      before={<PlayCtaBanner />}
-    >
       <h1 className="text-4xl font-bold mb-4 text-gray-900">{t("title")}</h1>
       <p className="text-lg text-gray-600 mb-12">{t("subtitle")}</p>
 
@@ -106,6 +102,5 @@ export default async function BlogIndexPage({
         <PlayCta>{t("playNow")}</PlayCta>
       </section>
     </PageContainer>
-    </>
   );
 }

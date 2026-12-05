@@ -2,9 +2,9 @@ import { Link } from "@/i18n/navigation";
 
 type Crumb = { label: string; href?: string };
 
-export function Breadcrumbs({ items, className = "mb-6" }: { items: Crumb[]; className?: string }) {
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label="Breadcrumb" className="mb-6">
       <ol className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
         {items.map((item, index) => (
           <li key={`${item.label}-${index}`} className="flex items-center gap-2">

@@ -84,18 +84,10 @@ export default async function BlogArticlePage({
   };
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
-        }}
-      />
     <PageContainer
       className="cms-content"
       breadcrumbs={
         <Breadcrumbs
-          className=""
           items={[
             { label: "Minesweeper", href: "/" },
             { label: t("title"), href: "/blog" },
@@ -105,6 +97,12 @@ export default async function BlogArticlePage({
       }
       before={<PlayCtaBanner />}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <Page
         slug={pageSlug}
         locale={locale}
@@ -116,6 +114,5 @@ export default async function BlogArticlePage({
         <PlayCtaEnd />
       </div>
     </PageContainer>
-    </>
   );
 }

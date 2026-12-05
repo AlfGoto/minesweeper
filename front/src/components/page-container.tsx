@@ -38,7 +38,7 @@ export async function PageContainer({
           breadcrumbs ? "justify-between" : "justify-end",
         )}
       >
-        {breadcrumbs}
+        {breadcrumbs && <div className="[&_nav]:mb-0">{breadcrumbs}</div>}
         <Link href="/" prefetch>
           <Button>{t("backToGame")}</Button>
         </Link>
