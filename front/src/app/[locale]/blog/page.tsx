@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { generateAlternates, generateOgImages, isBlogPagePublished } from "@/lib/seo-config";
 import { PageContainer } from "@/components/page-container";
 import { PlayCta } from "@/components/play-cta";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PlayCtaBanner } from "@/components/play-cta-banner";
 
 export async function generateMetadata({
   params,
@@ -47,7 +49,15 @@ export default async function BlogIndexPage({
   const pages = (await getAllPages(locale)).filter(isBlogPagePublished);
 
   return (
-    <PageContainer>
+    <PageContainer
+      breadcrumbs={
+        <Breadcrumbs
+          className=""
+          items={[{ label: "Minesweeper", href: "/" }, { label: t("title") }]}
+        />
+      }
+      before={<PlayCtaBanner />}
+    >
       <h1 className="text-4xl font-bold mb-4 text-gray-900">{t("title")}</h1>
       <p className="text-lg text-gray-600 mb-12">{t("subtitle")}</p>
 

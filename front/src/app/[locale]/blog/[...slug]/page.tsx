@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Page, getAllPages, getPageBySlug, getPageMetadata, type GetHref } from "@basalf/cms-next";
 import { routing } from "@/i18n/routing";
 import { generateAlternates, isBlogPagePublished } from "@/lib/seo-config";
 import { PageContainer } from "@/components/page-container";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PlayCtaBanner, PlayCtaEnd } from "@/components/play-cta-banner";
 
 const AUTHOR = { name: "AlfGoto", url: "https://minesweeper.fr" };
 
@@ -62,9 +64,23 @@ export default async function BlogArticlePage({
   if (cmsPage && !isBlogPagePublished(cmsPage)) notFound();
 
   const url = generateAlternates(`/blog/${pageSlug}`, locale).canonical;
+  const t = await getTranslations("blogPage");
 
   return (
-    <PageContainer className="cms-content">
+    <PageContainer
+      className="cms-content"
+      breadcrumbs={
+        <Breadcrumbs
+          className=""
+          items={[
+            { label: "Minesweeper", href: "/" },
+            { label: t("title"), href: "/blog" },
+            ...(cmsPage ? [{ label: cmsPage.seo.title }] : []),
+          ]}
+        />
+      }
+      before={<PlayCtaBanner />}
+    >
       <Page
         slug={pageSlug}
         locale={locale}
@@ -72,6 +88,9 @@ export default async function BlogArticlePage({
         getHref={getHref}
         author={AUTHOR}
       />
+      <div className="mt-12">
+        <PlayCtaEnd />
+      </div>
     </PageContainer>
   );
 }
