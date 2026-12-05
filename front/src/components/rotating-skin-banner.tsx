@@ -8,12 +8,12 @@ import {
 } from "@/features/shared/components/cell-skin-preview";
 import type { CellSkin } from "@/types/bff";
 
-const INTERVAL_MS = 3000;
+const INTERVAL_MS = 1500;
 
 export type RotatingSkin = { id: CellSkin; dark: string; tint: string };
 
 /**
- * Banner shell whose background tint and board preview switch skin every 3 seconds,
+ * Banner shell whose background tint and board preview switch skin every 1.5 seconds,
  * same colours as each skin page hero. Stays on the first skin when the reader
  * prefers reduced motion. `children` is the (server-rendered) text and buttons.
  */

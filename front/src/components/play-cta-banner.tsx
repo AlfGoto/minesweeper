@@ -8,7 +8,7 @@ import { CellSkins } from "@/features/skins/cells/skins";
 import { RotatingSkinBanner, type RotatingSkin } from "@/components/rotating-skin-banner";
 import type { CellSkin } from "@/types/bff";
 
-/** Skins shown in turn in the top banner (tint + board), every 3 seconds. */
+/** Skins shown in turn in the top banner (tint + board), every 1.5 seconds. */
 const BANNER_SKINS: RotatingSkin[] = (
   [
     "classic",
