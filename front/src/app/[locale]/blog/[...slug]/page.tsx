@@ -66,7 +66,31 @@ export default async function BlogArticlePage({
   const url = generateAlternates(`/blog/${pageSlug}`, locale).canonical;
   const t = await getTranslations("blogPage");
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Minesweeper", item: "https://minesweeper.fr" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("title"),
+        item: generateAlternates("/blog", locale).canonical,
+      },
+      ...(cmsPage
+        ? [{ "@type": "ListItem", position: 3, name: cmsPage.seo.title, item: url }]
+        : []),
+    ],
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
     <PageContainer
       className="cms-content"
       breadcrumbs={
@@ -92,5 +116,6 @@ export default async function BlogArticlePage({
         <PlayCtaEnd />
       </div>
     </PageContainer>
+    </>
   );
 }

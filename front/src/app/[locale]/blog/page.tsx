@@ -48,7 +48,28 @@ export default async function BlogIndexPage({
   const t = await getTranslations("blogPage");
   const pages = (await getAllPages(locale)).filter(isBlogPagePublished);
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Minesweeper", item: "https://minesweeper.fr" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("title"),
+        item: generateAlternates("/blog", locale).canonical,
+      },
+    ],
+  };
+
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
     <PageContainer
       breadcrumbs={
         <Breadcrumbs
@@ -85,5 +106,6 @@ export default async function BlogIndexPage({
         <PlayCta>{t("playNow")}</PlayCta>
       </section>
     </PageContainer>
+    </>
   );
 }

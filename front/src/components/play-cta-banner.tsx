@@ -14,8 +14,7 @@ import {
 const classicColors = getSkinColors(CellSkins.classic?.ogColors);
 
 /**
- * Top-of-page "go play" banner for blog pages. Same feel as the skin page hero
- * (soft Classic tint, big rounded card, Classic board preview).
+ * Top-of-page "go play" banner for blog pages: a flat card with a Classic board preview.
  * No heading on purpose: the page keeps its own single H1.
  */
 export async function PlayCtaBanner() {
@@ -24,8 +23,7 @@ export async function PlayCtaBanner() {
   return (
     <section
       aria-label={t("ariaLabel")}
-      className="flex items-center gap-8 rounded-xl border p-5 shadow-sm md:p-8"
-      style={{ backgroundImage: `linear-gradient(to bottom, ${classicColors.tint}, white)` }}
+      className="flex items-center gap-8 rounded-lg border bg-background p-5 shadow-sm md:p-8"
     >
       <div className="flex flex-1 flex-col gap-4">
         <p className="text-xl font-medium text-foreground">{t("pitch")}</p>
@@ -67,8 +65,7 @@ export async function PlayCtaEnd() {
   return (
     <section
       aria-label={t("ariaLabel")}
-      className="flex flex-col items-center gap-4 rounded-xl border p-5 text-center sm:flex-row sm:justify-between sm:text-left"
-      style={{ backgroundImage: `linear-gradient(to bottom, ${classicColors.tint}, white)` }}
+      className="flex flex-col items-center gap-4 rounded-lg border bg-background p-5 text-center shadow-sm sm:flex-row sm:justify-between sm:text-left"
     >
       <p className="text-lg font-medium text-foreground">{t("endPitch")}</p>
       <Button asChild className="h-11 w-full px-6 sm:w-auto">
