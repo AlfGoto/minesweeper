@@ -435,5 +435,13 @@
     "subtitle": "Guides, astuces et actualites sur le jeu.",
     "empty": "Aucun article pour le moment. Revenez bientot !",
     "playNow": "Jouer maintenant"
+  },
+  "playCta": {
+    "ariaLabel": "Jouer au Démineur",
+    "pitch": "Prêt à essayer ? Lancez une partie maintenant, gratuit, sans téléchargement.",
+    "playNow": "Jouer maintenant",
+    "signIn": "Se connecter",
+    "helper": "Connectez-vous et chaque partie est classée dans le monde entier.",
+    "endPitch": "Mettez-le en pratique"
   }
 }

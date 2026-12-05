@@ -5,6 +5,8 @@ import { Link } from "@/i18n/navigation";
 import { generateAlternates, generateOgImages, isBlogPagePublished } from "@/lib/seo-config";
 import { PageContainer } from "@/components/page-container";
 import { PlayCta } from "@/components/play-cta";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { PlayCtaBanner } from "@/components/play-cta-banner";
 
 export async function generateMetadata({
   params,
@@ -46,8 +48,33 @@ export default async function BlogIndexPage({
   const t = await getTranslations("blogPage");
   const pages = (await getAllPages(locale)).filter(isBlogPagePublished);
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Minesweeper", item: "https://minesweeper.fr" },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: t("title"),
+        item: generateAlternates("/blog", locale).canonical,
+      },
+    ],
+  };
+
   return (
-    <PageContainer>
+    <PageContainer
+      breadcrumbs={
+        <Breadcrumbs items={[{ label: "Minesweeper", href: "/" }, { label: t("title") }]} />
+      }
+      before={<PlayCtaBanner />}
+    >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       <h1 className="text-4xl font-bold mb-4 text-gray-900">{t("title")}</h1>
       <p className="text-lg text-gray-600 mb-12">{t("subtitle")}</p>
 
