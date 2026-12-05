@@ -227,6 +227,7 @@
     "playGame": "Jugar",
     "browseSkins": "Skins",
     "leaderboard": "Clasificación",
+    "monthlyLeaderboards": "Clasificaciones mensuales",
     "myStats": "Mis stats",
     "howToPlay": "Cómo jugar",
     "about": "Acerca de",
@@ -252,6 +253,7 @@
     "totalTime": "Tiempo total",
     "viewAll": "Ver todo",
     "currentMonth": {
+      "monthlyIndex": "Clasificaciones mensuales",
       "tab": "Mes actual",
       "viewAll": "Ver todo",
       "cta": "Gana una partida para entrar en la clasificación de este mes",

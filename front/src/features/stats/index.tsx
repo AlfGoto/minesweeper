@@ -48,7 +48,19 @@ export async function StatsPage() {
                   </h2>
                 </>
               ),
-              content: <CurrentMonthLeaderboard />,
+              content: (
+                <>
+                  <CurrentMonthLeaderboard />
+                  <div className="text-center mt-4">
+                    <Link
+                      href="/stats/leaderboard/monthly"
+                      className="text-sm text-muted-foreground hover:text-foreground"
+                    >
+                      {t("currentMonth.monthlyIndex")} →
+                    </Link>
+                  </div>
+                </>
+              ),
             },
             {
               value: "latest-games",

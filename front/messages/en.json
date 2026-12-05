@@ -227,6 +227,7 @@
     "playGame": "Play Game",
     "browseSkins": "Browse Skins",
     "leaderboard": "Leaderboard",
+    "monthlyLeaderboards": "Monthly leaderboards",
     "myStats": "My Stats",
     "howToPlay": "How to Play",
     "about": "About",
@@ -252,6 +253,7 @@
     "totalTime": "Total Time",
     "viewAll": "View all",
     "currentMonth": {
+      "monthlyIndex": "Monthly leaderboards",
       "tab": "Current month",
       "viewAll": "View all",
       "cta": "Win a game to enter this month's leaderboard",
