@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Button } from "@/components/ui/button";
 
 export async function Footer() {
   const t = await getTranslations("footer");
@@ -25,12 +26,9 @@ export async function Footer() {
         >
           {t("stats")}
         </Link>
-        <Link
-          href="/stats/leaderboard/monthly"
-          className="px-4 py-2 rounded-lg border border-border hover:border-green-400 hover:bg-green-50 transition-colors text-gray-700"
-        >
-          {t("leaderboards")}
-        </Link>
+        <Button asChild variant="outline">
+          <Link href="/stats/leaderboard/monthly">{t("leaderboards")}</Link>
+        </Button>
       </nav>
     </footer>
   );
