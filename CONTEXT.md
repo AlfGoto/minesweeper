@@ -45,7 +45,7 @@ The end-game dialog shown after a lost game.
 
 **Best time**:
 A player's fastest won game, all time.
-_Avoid_: Record (except for the single top time of a leaderboard)
+_Avoid_: Record (except for the single top time of a leaderboard, and the French best-times page title and description, where "record démineur" is the search term, see #64)
 
 **Time played**:
 The total time a player spent across all their games.
