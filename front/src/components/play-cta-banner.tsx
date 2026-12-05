@@ -5,56 +5,46 @@ import { Button } from "@/components/ui/button";
 import { SignInButton } from "@/components/sign-in-button";
 import { getSkinColors } from "@/components/skin-page-parts";
 import { CellSkins } from "@/features/skins/cells/skins";
-import {
-  PreviewGrid,
-  DEMO_GRID,
-  DEMO_GRID_SIZE,
-} from "@/features/shared/components/cell-skin-preview";
+import { RotatingSkinBanner, type RotatingSkin } from "@/components/rotating-skin-banner";
+import type { CellSkin } from "@/types/bff";
 
-const classicColors = getSkinColors(CellSkins.classic?.ogColors);
+/** Skins shown in turn in the top banner (tint + board), every 3 seconds. */
+const BANNER_SKINS: RotatingSkin[] = (
+  [
+    "classic",
+    "flowerfloor",
+    "beach",
+    "igloo",
+    "paper-cutout",
+    "minimal-zoned",
+    "antic",
+    "void-orchid",
+  ] satisfies CellSkin[]
+).map((id) => ({ id, ...getSkinColors(CellSkins[id]?.ogColors) }));
 
 /**
- * Top-of-page "go play" banner for blog pages: a flat card with a Classic board preview.
+ * Top-of-page "go play" banner for blog pages. Same feel as the skin page hero:
+ * soft skin tint + board preview, both cycling through a few skins.
+ * The tint is skin colour (like the skin page heroes), not UI chrome.
  * No heading on purpose: the page keeps its own single H1.
  */
 export async function PlayCtaBanner() {
   const t = await getTranslations("playCta");
 
   return (
-    <section
-      aria-label={t("ariaLabel")}
-      className="flex items-center gap-8 rounded-lg border bg-background p-5 shadow-sm md:p-8"
-    >
-      <div className="flex flex-1 flex-col gap-4">
-        <p className="text-xl font-medium text-foreground">{t("pitch")}</p>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button asChild className="h-11 w-full px-6 sm:w-auto">
-            <Link href="/" prefetch>
-              <Play />
-              {t("playNow")}
-            </Link>
-          </Button>
-          <SignInButton label={t("signIn")} className="h-11 w-full px-6 sm:w-auto" />
-        </div>
-        <p className="text-sm text-muted-foreground">{t("helper")}</p>
+    <RotatingSkinBanner skins={BANNER_SKINS} ariaLabel={t("ariaLabel")}>
+      <p className="text-xl font-medium text-foreground">{t("pitch")}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button asChild className="h-11 w-full px-6 sm:w-auto">
+          <Link href="/" prefetch>
+            <Play />
+            {t("playNow")}
+          </Link>
+        </Button>
+        <SignInButton label={t("signIn")} className="h-11 w-full px-6 sm:w-auto" />
       </div>
-
-      <div
-        aria-hidden
-        className="hidden flex-none rounded-xl p-3 shadow-lg sm:block"
-        style={{ backgroundColor: classicColors.dark }}
-      >
-        <div className="overflow-hidden rounded-lg">
-          <PreviewGrid
-            skin="classic"
-            grid={DEMO_GRID}
-            gridSize={DEMO_GRID_SIZE}
-            className="grid w-40 md:w-48"
-            cellClassName="aspect-square text-sm"
-          />
-        </div>
-      </div>
-    </section>
+      <p className="text-sm text-muted-foreground">{t("helper")}</p>
+    </RotatingSkinBanner>
   );
 }
 
