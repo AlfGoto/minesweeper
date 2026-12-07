@@ -34,14 +34,14 @@ function redirectIfOtherLocale(cmsPage: { url: string; locale: string } | undefi
 
 // hreflang alternates only for the locales this article is published in.
 async function getBlogAlternates(pageSlug: string, locale: string) {
-  const url = `/${pageSlug}`;
-  const pages = (await getAllPages()).filter(
-    (page) =>
-      page.url === url &&
-      routing.locales.includes(page.locale as Locale) &&
-      isBlogPagePublished(page)
+  // One small read per locale (the lib falls back to another locale, so check page.locale).
+  const found = await Promise.all(
+    routing.locales.map(async (l) => {
+      const page = await getPageBySlug(pageSlug, l);
+      return page && page.locale === l && isBlogPagePublished(page) ? l : null;
+    })
   );
-  const hasLocale = (l: string) => pages.some((page) => page.locale === l);
+  const hasLocale = (l: string) => found.includes(l as Locale);
   const { canonical, languages } = generateAlternates(`/blog/${pageSlug}`, locale);
 
   return {
