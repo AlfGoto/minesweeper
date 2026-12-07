@@ -1,8 +1,6 @@
 import { ImageResponse } from "next/og";
 import { CellSkins, getSkinMetaBySlug } from "@/features/skins/cells/skins";
 
-export const runtime = "edge";
-
 export const alt = "Minesweeper Skin Preview";
 export const size = {
   width: 1200,

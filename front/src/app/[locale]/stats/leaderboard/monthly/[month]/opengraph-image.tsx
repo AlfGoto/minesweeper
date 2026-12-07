@@ -3,7 +3,6 @@ import { formatMonth, isValidMonth } from "@/lib/months";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 
-export const runtime = "edge";
 export const alt = "Minesweeper Monthly Leaderboard";
 export const size = ogImageSize;
 export const contentType = "image/png";

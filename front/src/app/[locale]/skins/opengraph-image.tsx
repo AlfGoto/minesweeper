@@ -1,6 +1,5 @@
 import { createOgImage, ogImageSize } from "@/lib/og-image";
 
-export const runtime = "edge";
 export const alt = "Minesweeper Skins - Unlock by Playing";
 export const size = ogImageSize;
 export const contentType = "image/png";
