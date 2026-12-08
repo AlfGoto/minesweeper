@@ -1,7 +1,6 @@
 import { createOgImage, ogImageSize } from "@/lib/og-image";
 import { getTranslations } from "next-intl/server";
 
-export const runtime = "edge";
 export const alt = "Minesweeper Time Played Leaderboard";
 export const size = ogImageSize;
 export const contentType = "image/png";

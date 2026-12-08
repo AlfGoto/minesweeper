@@ -4,8 +4,6 @@ import {
   getBackgroundSkinMetaBySlug,
 } from "@/features/skins/backgrounds";
 
-export const runtime = "edge";
-
 export const alt = "Minesweeper Background Skin Preview";
 export const size = {
   width: 1200,

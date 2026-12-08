@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Page, getAllPages, getPageBySlug, getPageMetadata, type GetHref } from "@basalf/cms-next";
 import { routing } from "@/i18n/routing";
@@ -21,11 +21,44 @@ const getHref: GetHref = (slug, locale) => {
   return locale === routing.defaultLocale ? `/blog/${clean}` : `/${locale}/blog/${clean}`;
 };
 
+type Locale = (typeof routing.locales)[number];
+
+// The CMS lib falls back to another locale when an article does not exist in the
+// requested one (e.g. /fr/blog/x serves the English article). That makes a
+// duplicate page, so send the visitor to the locale the article really has.
+function redirectIfOtherLocale(cmsPage: { url: string; locale: string } | undefined, locale: string) {
+  if (cmsPage && cmsPage.locale !== locale) {
+    permanentRedirect(getHref(cmsPage.url, cmsPage.locale));
+  }
+}
+
+// hreflang alternates only for the locales this article is published in.
+async function getBlogAlternates(pageSlug: string, locale: string) {
+  // One small read per locale (the lib falls back to another locale, so check page.locale).
+  const found = await Promise.all(
+    routing.locales.map(async (l) => {
+      const page = await getPageBySlug(pageSlug, l);
+      return page && page.locale === l && isBlogPagePublished(page) ? l : null;
+    })
+  );
+  const hasLocale = (l: string) => found.includes(l as Locale);
+  const { canonical, languages } = generateAlternates(`/blog/${pageSlug}`, locale);
+
+  return {
+    canonical,
+    languages: Object.fromEntries(
+      Object.entries(languages).filter(([l]) =>
+        hasLocale(l === "x-default" ? routing.defaultLocale : l)
+      )
+    ),
+  };
+}
+
 export async function generateStaticParams() {
   const allPages = await getAllPages();
 
   return allPages
-    .filter((page) => routing.locales.includes(page.locale as (typeof routing.locales)[number]))
+    .filter((page) => routing.locales.includes(page.locale as Locale))
     .filter(isBlogPagePublished)
     .map((page) => ({
       locale: page.locale,
@@ -40,11 +73,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const pageSlug = slug.join("/");
-  const metadata = await getPageMetadata(pageSlug, locale);
-  const alternates = generateAlternates(`/blog/${pageSlug}`, locale);
   const cmsPage = await getPageBySlug(pageSlug, locale);
 
   if (cmsPage && !isBlogPagePublished(cmsPage)) notFound();
+  redirectIfOtherLocale(cmsPage, locale);
+
+  const metadata = await getPageMetadata(pageSlug, locale);
+  const alternates = await getBlogAlternates(pageSlug, locale);
 
   return { ...metadata, alternates };
 }
@@ -55,13 +90,14 @@ export default async function BlogArticlePage({
   params: Promise<{ locale: string; slug: string[] }>;
 }) {
   const { locale, slug } = await params;
-  if (!routing.locales.includes(locale as (typeof routing.locales)[number])) notFound();
+  if (!routing.locales.includes(locale as Locale)) notFound();
 
   setRequestLocale(locale);
 
   const pageSlug = slug.join("/");
   const cmsPage = await getPageBySlug(pageSlug, locale);
   if (cmsPage && !isBlogPagePublished(cmsPage)) notFound();
+  redirectIfOtherLocale(cmsPage, locale);
 
   const url = generateAlternates(`/blog/${pageSlug}`, locale).canonical;
   const t = await getTranslations("blogPage");
