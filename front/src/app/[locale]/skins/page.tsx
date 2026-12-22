@@ -13,10 +13,11 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "skinsPage" });
   const skinCount = getPublishedSkinsWithMeta(locale).length;
+  const title = t("metaTitle", { count: skinCount });
   const alternates = generateAlternates("/skins", locale);
 
   return {
-    title: `${skinCount}+ Minesweeper Skins - Free Themes to Unlock`,
+    title,
     description: t("metaDescription"),
     keywords: [
       "minesweeper skins",
@@ -32,7 +33,7 @@ export async function generateMetadata({
     ],
     alternates,
     openGraph: {
-      title: `${skinCount}+ Minesweeper Skins - Free Themes to Unlock`,
+      title,
       description: t("metaDescription"),
       url: alternates.canonical,
       siteName: "Competitive Minesweeper",
@@ -41,7 +42,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${skinCount}+ Minesweeper Skins - Free Themes to Unlock`,
+      title,
       description: t("metaDescription"),
     },
   };
