@@ -190,16 +190,7 @@
     "number": "Chiffre",
     "color": "Couleur",
     "hex": "Hex",
-    "names": [
-      "Bleu",
-      "Vert",
-      "Rouge",
-      "Bleu foncé (marine)",
-      "Bordeaux",
-      "Sarcelle",
-      "Noir",
-      "Gris"
-    ],
+    "names": ["Bleu", "Vert", "Rouge", "Bleu foncé (marine)", "Bordeaux", "Sarcelle", "Noir", "Gris"],
     "softer": "Notre skin Classique garde le bleu, le vert et le rouge pour 1, 2 et 3. Les chiffres 4 à 8 utilisent d'autres couleurs, choisies pour la lisibilité.",
     "blogLink": "En savoir plus : les couleurs du Démineur expliquées"
   },
@@ -207,7 +198,7 @@
     "backToGame": "Retour au jeu",
     "pageTitle": "Skins et thèmes Démineur",
     "cells": "Grille",
-    "metaTitle": "Plus de {count} skins Démineur - Thèmes gratuits à débloquer",
+    "metaTitle": "Plus de {count} skins Démineur - Skins gratuits à débloquer",
     "metaDescription": "Parcourez 20+ skins Démineur gratuits. Personnalisez votre jeu avec des designs uniques : style Windows classique, pixel art moderne, thèmes emoji et plus.",
     "backgrounds": "Fonds",
     "banners": "Bannières",

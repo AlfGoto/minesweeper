@@ -190,16 +190,7 @@
     "number": "Número",
     "color": "Color",
     "hex": "Hex",
-    "names": [
-      "Azul",
-      "Verde",
-      "Rojo",
-      "Azul oscuro (marino)",
-      "Granate",
-      "Verde azulado",
-      "Negro",
-      "Gris"
-    ],
+    "names": ["Azul", "Verde", "Rojo", "Azul oscuro (marino)", "Granate", "Verde azulado", "Negro", "Gris"],
     "softer": "Nuestro skin Clásico mantiene el azul, el verde y el rojo para 1, 2 y 3. Los números del 4 al 8 usan otros colores, elegidos por legibilidad.",
     "blogLink": "Leer más: los colores del Buscaminas explicados"
   },
@@ -207,7 +198,7 @@
     "backToGame": "Volver al juego",
     "pageTitle": "Skins y temas de Buscaminas",
     "cells": "Cuadrícula",
-    "metaTitle": "Más de {count} skins de Buscaminas - Temas gratis para desbloquear",
+    "metaTitle": "Más de {count} skins de Buscaminas - Skins gratis para desbloquear",
     "metaDescription": "Explora 20+ skins de Buscaminas gratis. Personaliza tu juego con diseños únicos: estilo Windows clásico, pixel art moderno, temas emoji y más.",
     "backgrounds": "Fondos",
     "banners": "Banners",
