@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { Play } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { CurrentMonthLeaderboard } from "./components/current-month-leaderboard";
 import { Leaderboard } from "./components/leaderboard";
@@ -16,6 +17,7 @@ import {
 } from "./components/skeletons";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
+import { SignInButton } from "@/components/sign-in-button";
 import { getTranslations } from "next-intl/server";
 
 export async function StatsPage() {
@@ -137,14 +139,26 @@ export async function StatsPage() {
 }
 
 async function LoginPrompt() {
-  const t = await getTranslations("statsPage");
+  const [t, tCta] = await Promise.all([
+    getTranslations("statsPage"),
+    getTranslations("playCta"),
+  ]);
   return (
     <div className="flex flex-col gap-4 w-full rounded-xl border border-gray-200 p-4">
       <h2 className="text-xl font-bold">{t("yourStats")}</h2>
       <p>{t("loginPrompt")}</p>
-      <Link href="/">
-        <Button>{t("backToGame")}</Button>
-      </Link>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <Button asChild className="h-11 w-full px-6 sm:w-auto">
+          <Link href="/" prefetch>
+            <Play />
+            {tCta("playNow")}
+          </Link>
+        </Button>
+        <SignInButton
+          label={tCta("signIn")}
+          className="h-11 w-full px-6 sm:w-auto"
+        />
+      </div>
     </div>
   );
 }
