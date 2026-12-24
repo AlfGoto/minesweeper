@@ -79,9 +79,14 @@ export async function CurrentMonthLeaderboard() {
               <TableRow className="hover:bg-transparent">
                 <TableCell
                   colSpan={5}
-                  className="text-center text-muted-foreground py-6"
+                  className="text-center text-muted-foreground py-6 whitespace-normal"
                 >
-                  {t("cta")}
+                  <Link
+                    href="/"
+                    className="font-medium text-green-700 hover:underline"
+                  >
+                    {t("cta")}
+                  </Link>
                 </TableCell>
               </TableRow>
             )}
