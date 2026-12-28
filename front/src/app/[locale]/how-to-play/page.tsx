@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { generateAlternates, generateOgImages } from "@/lib/seo-config";
 import { PageContainer } from "@/components/page-container";
 import { PlayCta } from "@/components/play-cta";
+import { defaultSkin } from "@/features/skins/cells/skins/default";
 import { PatternGrid } from "./pattern-grid";
 
 async function getFaqStructuredData(locale: string) {
@@ -169,18 +170,6 @@ export default function HowToPlayPage({
   return <HowToPlayContent locale={locale} />;
 }
 
-/** Same colors as the Green Grass skin (`skins/default.ts`), for numbers 1 to 8. */
-const NUMBER_COLORS = [
-  "text-blue-600",
-  "text-green-600",
-  "text-red-600",
-  "text-purple-600",
-  "text-yellow-600",
-  "text-pink-600",
-  "text-orange-600",
-  "text-gray-600",
-];
-
 async function HowToPlayContent({ locale }: { locale: string }) {
   const t = await getTranslations("howToPlayPage");
   const faqStructuredData = await getFaqStructuredData(locale);
@@ -276,7 +265,7 @@ async function HowToPlayContent({ locale }: { locale: string }) {
             {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
               <div
                 key={num}
-                className={`flex aspect-square items-center justify-center rounded-lg bg-gray-100 border text-2xl font-bold ${NUMBER_COLORS[num - 1]}`}
+                className={`flex aspect-square items-center justify-center rounded-lg bg-gray-100 border text-2xl font-bold ${defaultSkin.number[num]}`}
               >
                 {num}
               </div>
