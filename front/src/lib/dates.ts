@@ -1,24 +1,23 @@
 export const formatTime = (milliseconds: number): string => {
   const totalMs = Math.floor(milliseconds);
 
-  const days = Math.floor(totalMs / 86400000);
-  const hours = Math.floor((totalMs % 86400000) / 3600000);
-  const min = Math.floor((totalMs % 3600000) / 60000);
-  const sec = Math.floor((totalMs % 60000) / 1000);
-  const ms = totalMs % 1000;
+  const units = [
+    { value: Math.floor(totalMs / 86400000), suffix: "d", pad: 2 },
+    { value: Math.floor((totalMs % 86400000) / 3600000), suffix: "h", pad: 2 },
+    { value: Math.floor((totalMs % 3600000) / 60000), suffix: "min", pad: 2 },
+    { value: Math.floor((totalMs % 60000) / 1000), suffix: "s", pad: 2 },
+    { value: totalMs % 1000, suffix: "ms", pad: 3 },
+  ];
 
-  const parts: string[] = [];
+  const first = units.findIndex((unit) => unit.value > 0);
+  if (first === -1) return "0s";
 
-  if (days) parts.push(`${days}d`);
-  if (hours) parts.push(`${days ? String(hours).padStart(2, "0") : hours}h`);
-  if (min) parts.push(`${days || hours ? String(min).padStart(2, "0") : min}min`);
-  if (sec) parts.push(`${days || hours || min ? String(sec).padStart(2, "0") : sec}s`);
-
-  const isShort = days === 0 && hours === 0 && min === 0;
-
-  if (isShort && ms) parts.push(`${sec ? String(ms).padStart(3, "0") : ms}ms`);
-
-  if (parts.length === 0) return "0s";
+  // Biggest non-zero unit, then the unit right after it. The rest is dropped.
+  const parts = [`${units[first].value}${units[first].suffix}`];
+  const second = units[first + 1];
+  if (second && second.value > 0) {
+    parts.push(`${String(second.value).padStart(second.pad, "0")}${second.suffix}`);
+  }
 
   return parts.join(" ");
 };
