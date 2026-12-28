@@ -54,6 +54,7 @@ export default function MapPage({
 const MAIN_PAGES = [
   { path: "/", label: "playGame" },
   { path: "/how-to-play", label: "howToPlay" },
+  { path: "/patterns", label: "patterns" },
   { path: "/skins", label: "browseSkins" },
   { path: "/players", label: "leaderboard" },
   { path: "/stats", label: "myStats" },
