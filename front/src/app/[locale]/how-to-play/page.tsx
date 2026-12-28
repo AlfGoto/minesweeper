@@ -289,7 +289,7 @@ async function HowToPlayContent({ locale }: { locale: string }) {
             ))}
           </div>
           <p className="text-gray-500">{t("numbers.description")}</p>
-          <p className="mt-2 text-gray-500">
+          <p className="mt-2 text-muted-foreground">
             {t("numbers.defaultSkin")}
             {/* This post only exists in English. */}
             {locale === "en" && (

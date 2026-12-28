@@ -78,7 +78,7 @@
     "numbers": {
       "title": "Signification des nombres",
       "description": "Chaque nombre indique combien de mines se trouvent dans les 8 cases adjacentes (diagonales incluses).",
-      "defaultSkin": "Ce sont les couleurs d'Herbe Verte, le skin par défaut. Les autres skins peuvent utiliser d'autres couleurs."
+      "defaultSkin": "Ce sont les couleurs de Green Grass, le skin par défaut. Les autres skins peuvent utiliser d'autres couleurs."
     },
     "strategy": {
       "title": "Conseils stratégiques",

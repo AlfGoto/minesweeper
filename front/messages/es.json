@@ -78,7 +78,7 @@
     "numbers": {
       "title": "Qué significan los números",
       "description": "Cada número indica cuántas minas hay en las 8 celdas adyacentes (incluyendo diagonales).",
-      "defaultSkin": "Son los colores de Hierba Verde, el skin por defecto. Otros skins pueden usar colores distintos."
+      "defaultSkin": "Son los colores de Green Grass, el skin por defecto. Otros skins pueden usar colores distintos."
     },
     "strategy": {
       "title": "Consejos de estrategia",
