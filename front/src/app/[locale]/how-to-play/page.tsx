@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { generateAlternates, generateOgImages } from "@/lib/seo-config";
 import { PageContainer } from "@/components/page-container";
 import { PlayCta } from "@/components/play-cta";
+import { PatternGrid } from "./pattern-grid";
 
 async function getFaqStructuredData(locale: string) {
   const t = await getTranslations({ locale, namespace: "howToPlayPage" });
@@ -100,7 +101,7 @@ export async function generateMetadata({
 
   const titlesByLocale: Record<string, string> = {
     en: "How to Play Minesweeper",
-    fr: "Comment jouer au Démineur",
+    fr: "Règles du Démineur : comment jouer",
     es: "Cómo jugar al Buscaminas",
   };
 
@@ -250,6 +251,9 @@ async function HowToPlayContent({ locale }: { locale: string }) {
               description={t("rules.avoidMines.description")}
             />
           </div>
+          <div className="mt-6 text-center">
+            <PlayCta>{t("playNow")}</PlayCta>
+          </div>
         </section>
 
         <section className="mb-12">
@@ -285,6 +289,18 @@ async function HowToPlayContent({ locale }: { locale: string }) {
             ))}
           </div>
           <p className="text-gray-500">{t("numbers.description")}</p>
+          <p className="mt-2 text-gray-500">
+            {t("numbers.defaultSkin")}
+            {/* This post only exists in English. */}
+            {locale === "en" && (
+              <>
+                {" "}
+                {t.rich("numbers.colorsLink", {
+                  link: textLink("/blog/minesweeper-colors-explained"),
+                })}
+              </>
+            )}
+          </p>
         </section>
 
         <section className="mb-12">
@@ -328,6 +344,47 @@ async function HowToPlayContent({ locale }: { locale: string }) {
               </span>
             </li>
           </ul>
+          <p className="mt-4 text-gray-600">
+            {t.rich("strategy.glossary", {
+              link: textLink("/blog/minesweeper-glossary"),
+            })}
+          </p>
+        </section>
+
+        <section className="mb-12">
+          <h2 className="text-2xl font-semibold mb-4 text-gray-900">
+            {t("patterns.title")}
+          </h2>
+          <p className="text-gray-600">{t("patterns.intro")}</p>
+          <p className="mt-2 mb-6 text-gray-600">{t("patterns.legend")}</p>
+          <div className="space-y-4">
+            {(["oneOne", "oneTwoOne", "oneTwoTwoOne"] as const).map((pattern) => (
+              <div
+                key={pattern}
+                className="flex flex-col items-start gap-4 rounded-lg border bg-gray-50 p-4 sm:flex-row sm:items-center"
+              >
+                <div className="flex shrink-0 sm:w-44 sm:justify-center">
+                  <PatternGrid
+                    pattern={pattern}
+                    label={t(`patterns.${pattern}.alt`)}
+                  />
+                </div>
+                <div>
+                  <h3 className="mb-2 text-lg font-semibold text-gray-900">
+                    {t(`patterns.${pattern}.title`)}
+                  </h3>
+                  <p className="text-gray-600">
+                    {t(`patterns.${pattern}.description`)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-gray-600">
+            {t.rich("patterns.more", {
+              link: textLink("/blog/how-to-stop-guessing-minesweeper"),
+            })}
+          </p>
         </section>
 
         <section className="mb-12">
@@ -379,6 +436,16 @@ async function HowToPlayContent({ locale }: { locale: string }) {
       </PageContainer>
     </>
   );
+}
+
+function textLink(href: string) {
+  return function TextLink(chunks: React.ReactNode) {
+    return (
+      <Link href={href} className="text-green-700 underline">
+        {chunks}
+      </Link>
+    );
+  };
 }
 
 function RuleCard({
