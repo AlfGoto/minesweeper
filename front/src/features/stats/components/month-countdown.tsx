@@ -9,7 +9,7 @@ function getEnd(): number {
   return Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1);
 }
 
-export function MonthCountdown() {
+export function MonthCountdown({ short = false }: { short?: boolean }) {
   const t = useTranslations("statsPage.currentMonth");
   const [left, setLeft] = useState<number | null>(null);
 
@@ -28,6 +28,11 @@ export function MonthCountdown() {
   const hours = Math.floor((s % 86400) / 3600);
   const minutes = Math.floor((s % 3600) / 60);
   const seconds = s % 60;
+
+  // Short format (days and hours) until the last day, then the full one
+  if (short && days > 0) {
+    return <span>{t("endsInShort", { days, hours })}</span>;
+  }
 
   return <span>{t("endsIn", { days, hours, minutes, seconds })}</span>;
 }

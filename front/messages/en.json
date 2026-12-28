@@ -286,7 +286,8 @@
       "tab": "Current month",
       "viewAll": "View all",
       "cta": "Win a game to enter this month's leaderboard",
-      "endsIn": "Ends in {days}d {hours}h {minutes}m {seconds}s"
+      "endsIn": "Ends in {days}d {hours}h {minutes}m {seconds}s",
+      "endsInShort": "Ends in {days}d {hours}h"
     },
     "yourStats": "Your stats",
     "metaTitle": "Minesweeper Stats - Track Your Games & Best Times",
@@ -381,9 +382,9 @@
     "monthlyIndexTitle": "Monthly Leaderboards - Minesweeper",
     "monthlyIndexDescription": "Top 3 fastest Minesweeper players of every month. Open a month to see its full top 100.",
     "monthlyIndexHeading": "Monthly leaderboards",
-    "monthlyIndexSubtitle": "Top 3 of every month, newest first (UTC).",
+    "monthlyIndexSubtitle": "Each player's fastest win, month by month (UTC).",
     "monthlyIndexBreadcrumb": "Monthly",
-    "viewAll": "View all"
+    "monthlyIndexFull": "Full leaderboard"
   },
   "skinStatsPage": {
     "metaTitle": "Minesweeper Skin Stats - Most Played Skins & Backgrounds",
