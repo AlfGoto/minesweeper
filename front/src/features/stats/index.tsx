@@ -155,6 +155,7 @@ async function LoginPrompt() {
           </Link>
         </Button>
         <SignInButton
+          placement="stats_page"
           label={tCta("signIn")}
           className="h-11 w-full px-6 sm:w-auto"
         />

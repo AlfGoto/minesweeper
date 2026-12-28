@@ -3,7 +3,8 @@
 import { Dialog, DialogTitle, DialogContent, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { LockIcon, LogInIcon, PaletteIcon, RotateCcwIcon, TrophyIcon } from "lucide-react";
-import { signIn, useSession } from "next-auth/react";
+import { useSession } from "next-auth/react";
+import { signInWithGoogle } from "@/lib/sign-in";
 import { useTranslations } from "next-intl";
 import { useGame } from "../game-provider";
 import { formatTime } from "@/lib/dates";
@@ -104,7 +105,10 @@ export default function EndGameDialog({
                 {te("rankingHint")}
               </span>
             </div>
-            <Button className="h-11 w-full" onClick={() => signIn("google")}>
+            <Button
+              className="h-11 w-full"
+              onClick={() => signInWithGoogle(isWin ? "win_dialog" : "lose_dialog")}
+            >
               <LogInIcon />
               {te("signIn")}
             </Button>

@@ -1,7 +1,7 @@
 "use client";
 
 import { Ellipsis } from "lucide-react";
-import { signIn } from "next-auth/react";
+import { signInWithGoogle } from "@/lib/sign-in";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
@@ -36,7 +36,7 @@ export default function MoreSheet({ isPlayer }: { isPlayer: boolean }) {
         <DialogTitle className="sr-only">{t("more")}</DialogTitle>
         <DialogDescription className="sr-only">{t("more")}</DialogDescription>
         {!isPlayer && (
-          <Button className={rowClassName} onClick={() => signIn("google")}>
+          <Button className={rowClassName} onClick={() => signInWithGoogle("more_sheet")}>
             {t("login")}
           </Button>
         )}

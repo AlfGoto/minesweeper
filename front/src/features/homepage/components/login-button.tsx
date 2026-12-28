@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { signIn } from "next-auth/react";
+import { signInWithGoogle } from "@/lib/sign-in";
 import { useTranslations } from "next-intl";
 
 export default function LoginButton({
@@ -11,7 +11,7 @@ export default function LoginButton({
 }) {
   const t = useTranslations("homepage");
   return (
-    <Button className={className} onClick={() => signIn("google")}>
+    <Button className={className} onClick={() => signInWithGoogle("menu")}>
       {t("login")}
     </Button>
   );

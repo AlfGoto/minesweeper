@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSession } from "next-auth/react";
 import { Cell } from "@/types/game";
+import { track, type PlayerType } from "@/lib/analytics";
 import { WebSocketClient } from "@/lib/websocket-client";
 import { ServerMessage } from "@/types/websocker-messages";
 import { HEIGHT, TOTAL_CELLS } from "@/vars";
@@ -48,6 +49,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const wsClientRef = useRef<WebSocketClient | null>(null);
   const hasLoggedInRef = useRef(false);
   const isConnectedRef = useRef(false);
+  // Analytics only: when the current game started, null when no game is in progress.
+  const trackedStartRef = useRef<number | null>(null);
   const [cellsRevision, setCellsRevision] = useState(0);
 
   // Store initial cells in a ref (never changes, just for initial values)
@@ -204,7 +207,36 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     });
   }, [getInitialCellsMap]);
 
+  const getPlayerType = useCallback((): PlayerType => {
+    const currentSession = sessionRef.current;
+    if (currentSession === undefined) return "unknown";
+    return currentSession ? "player" : "visitor";
+  }, []);
+
+  const trackGameEnd = useCallback(
+    (result: "won" | "lost", end: { time: number; reveals: number; flags: number }) => {
+      if (trackedStartRef.current === null) return;
+      trackedStartRef.current = null;
+      track("game_ended", {
+        result,
+        duration_seconds: Math.round(end.time / 1000),
+        revealed_cells: end.reveals,
+        flags: end.flags,
+        player_type: getPlayerType(),
+      });
+    },
+    [getPlayerType],
+  );
+
   const restart = useCallback(() => {
+    // Restarting after a win or a loss is a new game, not a restarted game.
+    if (trackedStartRef.current !== null) {
+      track("game_restarted", {
+        duration_seconds: Math.round((Date.now() - trackedStartRef.current) / 1000),
+        player_type: getPlayerType(),
+      });
+      trackedStartRef.current = null;
+    }
     gameOnRef.current = true;
     timeRef.current = 0;
     startTimeRef.current = null;
@@ -220,7 +252,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     wsClientRef.current?.send({
       type: "RESTART",
     });
-  }, [resetAllCells]);
+  }, [resetAllCells, getPlayerType]);
 
   // Handle websocket messages
   const handleMessage = useCallback((message: ServerMessage) => {
@@ -230,6 +262,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       if (content.type === "REVEAL") {
         if (startTimeRef.current === null) {
           startTimeRef.current = Date.now();
+        }
+        // gameOnRef is false after a win or a loss, until the next restart.
+        if (trackedStartRef.current === null && gameOnRef.current) {
+          trackedStartRef.current = Date.now();
+          track("game_started", { player_type: getPlayerType() });
         }
         gameOnRef.current = true;
         const cellId = content.id;
@@ -270,6 +307,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       } else if (content.type === "LOSE") {
         gameOnRef.current = false;
         timeRef.current = content.time;
+        trackGameEnd("lost", content);
         // Open the lose dialog after 2 seconds
         if (loseDialogOpenerRef.current) {
           setTimeout(() => {
@@ -299,6 +337,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       } else if (content.type === "WIN") {
         gameOnRef.current = false;
         timeRef.current = content.time;
+        trackGameEnd("won", content);
 
         // Trigger win animation on all revealed and flagged cells with staggered delays
         cellSettersRef.current.forEach((setter, index) => {
@@ -330,7 +369,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
         }
       }
     }
-  }, []);
+  }, [getPlayerType, trackGameEnd]);
 
   const onCellClick = useCallback((id: number, clickType: "left" | "right") => {
     if (clickType === "left") {
@@ -373,6 +412,8 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       console.log("WebSocket connected");
       isConnectedRef.current = true;
       hasLoggedInRef.current = false;
+      // A new connection is a new game on the server.
+      trackedStartRef.current = null;
       resetAllCells();
 
       // Send LOGIN immediately if session is available
