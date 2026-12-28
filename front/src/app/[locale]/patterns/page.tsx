@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { use } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { PageContainer } from "@/components/page-container";
 import { PlayCta } from "@/components/play-cta";
 import { PatternGrid } from "@/features/patterns/pattern-grid";
@@ -77,17 +78,7 @@ async function PatternsContent({ locale }: { locale: string }) {
       />
 
       <PageContainer>
-        <nav aria-label="Breadcrumb" className="mb-6">
-          <ol className="flex items-center gap-2 text-sm text-muted-foreground">
-            <li>
-              <Link href="/" className="hover:text-green-700">
-                Minesweeper
-              </Link>
-            </li>
-            <li>/</li>
-            <li className="font-medium text-green-700">{t("breadcrumb")}</li>
-          </ol>
-        </nav>
+        <Breadcrumbs items={[{ label: "Minesweeper", href: "/" }, { label: t("breadcrumb") }]} />
 
         <header className="mb-10">
           <h1 className="mb-4 text-4xl font-bold">{t("title")}</h1>
