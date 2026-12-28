@@ -50,7 +50,7 @@
   "howToPlayPage": {
     "breadcrumb": "Cómo jugar",
     "title": "Cómo jugar al Buscaminas",
-    "subtitle": "Domina el clásico juego de puzzles con nuestra guía completa",
+    "subtitle": "El objetivo del Buscaminas es revelar todas las celdas que no tienen mina. Un número indica cuántas minas tocan esa celda. Usa los números para encontrar las minas, márcalas con una bandera y abre las celdas seguras.",
     "metaDescription": "Aprende a jugar Buscaminas con nuestra guía completa. Reglas, consejos estratégicos, significado de los números y FAQ para dominar este juego de puzzles clásico.",
     "objective": {
       "title": "Objetivo",
@@ -77,7 +77,8 @@
     },
     "numbers": {
       "title": "Qué significan los números",
-      "description": "Cada número indica cuántas minas hay en las 8 celdas adyacentes (incluyendo diagonales)."
+      "description": "Cada número indica cuántas minas hay en las 8 celdas adyacentes (incluyendo diagonales).",
+      "defaultSkin": "Son los colores de Green Grass, el skin por defecto. Otros skins pueden usar colores distintos."
     },
     "strategy": {
       "title": "Consejos de estrategia",
@@ -90,7 +91,29 @@
       "countMines": "Cuenta las minas restantes",
       "countMinesDesc": "Si un número tiene suficientes minas marcadas, las celdas restantes son seguras",
       "takeTime": "Tómate tu tiempo",
-      "takeTimeDesc": "Sin prisa en situaciones 50/50"
+      "takeTimeDesc": "Sin prisa en situaciones 50/50",
+      "glossary": "¿Dudas con una palabra como 3BV o percentil? Consulta el <link>glosario de Buscaminas</link>."
+    },
+    "patterns": {
+      "title": "Los patrones que debes aprender primero",
+      "intro": "Estos tres patrones aparecen en casi todas las partidas. En cada imagen, la fila de abajo ya está revelada.",
+      "legend": "🚩 = mina, ✓ = celda segura",
+      "oneOne": {
+        "title": "1-1 desde un borde",
+        "description": "El primer 1 solo toca las dos primeras celdas, así que una de ellas es una mina. El segundo 1 toca esas dos celdas y una tercera. Su mina ya está en las dos primeras, así que la tercera celda es segura.",
+        "alt": "Números 1, 1, 2, 1 desde un borde. La tercera celda oculta desde el borde es segura."
+      },
+      "oneTwoOne": {
+        "title": "1-2-1",
+        "description": "Las minas están junto a los dos 1. La celda del medio, junto al 2, es segura.",
+        "alt": "Números 1, 2, 1 en fila. Minas junto a los dos 1, celda segura junto al 2."
+      },
+      "oneTwoTwoOne": {
+        "title": "1-2-2-1",
+        "description": "Las minas están junto a los dos 2. Las celdas junto a los 1 son seguras.",
+        "alt": "Números 1, 2, 2, 1 en fila. Minas junto a los dos 2, celdas seguras junto a los 1."
+      },
+      "more": "¿Quieres ir más lejos y saber qué hacer cuando la lógica no basta? Lee <link>cómo dejar de adivinar en Buscaminas</link>."
     },
     "faq": {
       "title": "Preguntas frecuentes",
