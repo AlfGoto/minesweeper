@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { LogIn } from "lucide-react";
-import { signIn } from "next-auth/react";
+import { signInWithGoogle } from "@/lib/sign-in";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { CellSkin } from "@/types/bff";
@@ -36,7 +36,7 @@ export function LoginBanner() {
       <Button
         variant="secondary"
         className="bg-background text-foreground hover:bg-background/90"
-        onClick={() => signIn("google")}
+        onClick={() => signInWithGoogle("collection_banner")}
       >
         <LogIn className="size-4" aria-hidden />
         {tHome("login")}

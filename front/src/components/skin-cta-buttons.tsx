@@ -1,7 +1,7 @@
 "use client";
 
 import { LogIn, Play } from "lucide-react";
-import { signIn } from "next-auth/react";
+import { signInWithGoogle } from "@/lib/sign-in";
 import { Link } from "@/i18n/navigation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -31,7 +31,7 @@ export function SkinCtaButtons({
     <div className={cn("flex flex-wrap gap-3", className)}>
       <Button
         className={cn("h-11 px-6", styles[tone].primary)}
-        onClick={() => signIn("google")}
+        onClick={() => signInWithGoogle("skin_page")}
       >
         <LogIn />
         {signInLabel}

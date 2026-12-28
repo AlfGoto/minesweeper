@@ -41,7 +41,11 @@ export async function PlayCtaBanner() {
             {t("playNow")}
           </Link>
         </Button>
-        <SignInButton label={t("signIn")} className="h-11 w-full px-6 sm:w-auto" />
+        <SignInButton
+          label={t("signIn")}
+          placement="blog_banner"
+          className="h-11 w-full px-6 sm:w-auto"
+        />
       </div>
       <p className="text-sm text-muted-foreground">{t("helper")}</p>
     </RotatingSkinBanner>
