@@ -365,6 +365,7 @@ async function HowToPlayContent({ locale }: { locale: string }) {
           </div>
           <p className="mt-6 text-muted-foreground">
             {t.rich("patterns.more", {
+              all: textLink("/patterns"),
               link: textLink("/blog/how-to-stop-guessing-minesweeper"),
             })}
           </p>

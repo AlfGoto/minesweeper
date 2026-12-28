@@ -113,7 +113,7 @@
         "description": "Les mines sont à côté des deux 2. Les cases à côté des 1 sont sûres.",
         "alt": "Chiffres 1, 2, 2, 1 en ligne. Mines à côté des deux 2, cases sûres à côté des 1."
       },
-      "more": "Envie d'aller plus loin, et de savoir quoi faire quand la logique ne suffit pas ? Lisez <link>comment arrêter de deviner au Démineur</link>."
+      "more": "Voir <all>les 26 patterns du Démineur</all>, ou lire <link>comment arrêter de deviner au Démineur</link> pour savoir quoi faire quand la logique ne suffit pas."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -148,6 +148,147 @@
       "sitemap": "Plan du site",
       "about": "À propos",
       "blog": "Blog"
+    }
+  },
+  "patternsPage": {
+    "breadcrumb": "Patterns",
+    "title": "Patterns du Démineur : 26 motifs expliqués avec grilles",
+    "metaDescription": "26 patterns du Démineur avec une grille et une explication courte : le 1 dans un angle, 1-1, 1-2, 1-2-1, 1-2-2-1, angles et réductions. Case sûre ou mine ?",
+    "intro": "Un pattern (ou motif) est un groupe de chiffres qui a toujours la même solution. Apprenez à le repérer, et vous savez où sont les mines sans tout recompter. Ces 26 patterns vont du plus simple au plus difficile, et ils marchent dans tous les sens.",
+    "legend": "🚩 = mine, ✓ = case sûre. Une case verte sans rien n'est pas encore connue. Une case révélée vide veut dire que son chiffre n'a pas d'importance ici. Un trait noir épais est le bord de la grille.",
+    "rules": "Vous débutez ? Commencez par <link>les règles du Démineur</link>.",
+    "playNow": "Jouer au Démineur",
+    "groups": {
+      "basics": {
+        "title": "Les bases",
+        "description": "Un seul chiffre suffit. À vérifier en premier, tout le temps."
+      },
+      "edge": {
+        "title": "Les patterns en ligne droite",
+        "description": "Les cases cachées forment une ligne au-dessus des chiffres, et continuent hors de l'image sauf s'il y a un bord."
+      },
+      "corners": {
+        "title": "Les patterns dans un angle",
+        "description": "Les cases cachées tournent autour des chiffres."
+      },
+      "across": {
+        "title": "Les patterns de part et d'autre d'une ligne",
+        "description": "Un chiffre de chaque côté des mêmes cases cachées."
+      },
+      "reduction": {
+        "title": "La réduction : retirer les mines connues",
+        "description": "Retirez de chaque chiffre les mines déjà connues. Un pattern que vous connaissez apparaît souvent."
+      }
+    },
+    "patterns": {
+      "corner-1": {
+        "title": "Le 1 dans un angle",
+        "description": "Le pattern le plus important. Le 1 ne touche qu'une seule case cachée, l'angle de la zone cachée : cette case est donc la mine."
+      },
+      "all-mines": {
+        "title": "Autant de cases cachées que le chiffre",
+        "description": "Le 3 touche exactement trois cases cachées. Ce sont trois mines. Ça marche avec n'importe quel chiffre."
+      },
+      "all-found": {
+        "title": "Toutes les mines sont déjà trouvées",
+        "description": "Le 1 touche déjà sa mine. Toutes les autres cases cachées autour de lui sont sûres."
+      },
+      "hole": {
+        "title": "Le trou",
+        "description": "Le 1 du bas ne touche que la case dans le trou : c'est une mine. Le 1 sur le côté touche cette même mine, donc ses autres cases cachées sont sûres."
+      },
+      "1-1-wall": {
+        "title": "1-1 depuis un bord",
+        "description": "Le premier 1 ne touche que deux cases cachées : la mine est dans l'une d'elles. Le deuxième 1 touche les deux mêmes, donc sa troisième case est sûre."
+      },
+      "1-1-open": {
+        "title": "1-1 à côté d'une case ouverte",
+        "description": "Même logique qu'avec un bord : il ne reste que deux cases cachées au premier 1, car la case à sa gauche est ouverte. La troisième case du deuxième 1 est sûre."
+      },
+      "1-2": {
+        "title": "1-2",
+        "description": "Les deux chiffres partagent deux cases, et le 1 n'y autorise qu'une mine. Il en faut une autre au 2 : sa case la plus éloignée est une mine. Le 1 a alors sa mine, donc sa case la plus éloignée est sûre."
+      },
+      "1-2-1": {
+        "title": "1-2-1",
+        "description": "Le pattern 1-2 lu des deux côtés. Les mines sont au-dessus des deux 1, et la case au-dessus du 2 est sûre."
+      },
+      "1-2-2-1": {
+        "title": "1-2-2-1",
+        "description": "Encore le 1-2 des deux côtés. Les mines sont au-dessus des deux 2, et les cases au-dessus des 1 sont sûres."
+      },
+      "2-3": {
+        "title": "2-3",
+        "description": "Le 3 touche trois cases cachées : trois mines. Le 2 en a déjà deux, donc sa case la plus éloignée est sûre."
+      },
+      "2-1-2": {
+        "title": "2-1-2",
+        "description": "L'inverse du 1-2-1. Il y a une mine au-dessus du 1 et une à chaque bout. Les cases au-dessus des 2 sont sûres."
+      },
+      "2-1-1-2": {
+        "title": "2-1-1-2",
+        "description": "Chaque 1 n'autorise qu'une mine, donc chaque 2 a une mine au-dessus de lui et une sur son côté extérieur. Les cases au-dessus des 1 sont sûres."
+      },
+      "2-2-wall": {
+        "title": "2-2 depuis un bord",
+        "description": "Le premier 2 ne touche que deux cases cachées : deux mines. Le deuxième 2 a donc ses deux mines, et sa troisième case est sûre."
+      },
+      "1-1-2-wall": {
+        "title": "1-1-2 depuis un bord",
+        "description": "Le 1-1 rend la troisième case sûre. Il ne reste alors que deux cases au 2 : deux mines. Le premier 1 a sa mine, donc la case contre le bord est sûre."
+      },
+      "1-1-1-1-2": {
+        "title": "1-1-1-1-2",
+        "description": "Une chaîne. Le 1-2 à droite donne une mine au bout et une case sûre au-dessus du troisième 1. Cette case sûre joue le rôle d'un bord, et donne une autre case sûre tout à gauche."
+      },
+      "1-1-turn": {
+        "title": "1-1 dans un virage",
+        "description": "Le premier 1 ne touche que deux cases cachées, et le deuxième 1 les touche aussi. Toutes les autres cases du deuxième 1 sont sûres : trois d'un coup."
+      },
+      "1-4-turn": {
+        "title": "1-4 dans un virage",
+        "description": "Le 1 n'autorise qu'une mine dans les deux cases partagées. Il en faut trois de plus au 4, et il a exactement trois autres cases : trois mines. La case la plus éloignée du 1 est sûre."
+      },
+      "1-3-1-corner": {
+        "title": "1-3-1 autour d'un angle",
+        "description": "Chaque 1 autorise une mine dans les deux cases qu'il partage avec le 3. La troisième mine du 3 est forcément dans l'angle. Les cases les plus éloignées des 1 sont sûres."
+      },
+      "2-2-2-corner": {
+        "title": "2-2-2 autour d'un angle",
+        "description": "Chaque 2 extérieur a au moins une mine dans les deux cases qu'il partage avec le 2 du milieu. Le 2 du milieu est donc complet : l'angle est sûr, et les cases les plus éloignées des 2 extérieurs sont des mines."
+      },
+      "1-2-1-corner": {
+        "title": "1-2-1 autour d'un angle ouvert",
+        "description": "Le 2 ne touche que deux paires de cases, et chaque 1 autorise une mine dans sa paire. Il y a donc exactement une mine par paire, et les cases les plus éloignées des 1 sont sûres."
+      },
+      "1-1-across": {
+        "title": "1-1 de part et d'autre d'une ligne",
+        "description": "Le 1 du bas ne touche que deux cases cachées. Le 1 du haut touche les deux mêmes, donc sa troisième case est sûre."
+      },
+      "1-2-across": {
+        "title": "1-2 de part et d'autre d'une ligne",
+        "description": "Le 1 du bas n'autorise qu'une mine dans les deux cases partagées. Il en faut une autre au 2 du haut : sa troisième case est une mine."
+      },
+      "2-1-reduced": {
+        "title": "2-1 devient 1-1",
+        "description": "Le 2 touche déjà une mine connue, il n'en reste qu'une à trouver : il se lit comme un 1. C'est le pattern 1-1, et la dernière case est sûre."
+      },
+      "2-2-reduced": {
+        "title": "2-2 devient 1-2",
+        "description": "Le premier 2 touche déjà une mine connue, il se lit donc comme un 1. C'est le pattern 1-2, et la dernière case est une mine."
+      },
+      "2-3-2-reduced": {
+        "title": "2-3-2 devient 1-2-1",
+        "description": "La mine connue en dessous touche les trois chiffres. Retirez 1 à chacun : 2-3-2 devient 1-2-1."
+      },
+      "2-3-3-2-reduced": {
+        "title": "2-3-3-2 devient 1-2-2-1",
+        "description": "Chaque chiffre touche une mine connue en dessous. Retirez 1 à chacun : 2-3-3-2 devient 1-2-2-1."
+      }
+    },
+    "guess": {
+      "title": "Quand aucun pattern n'aide",
+      "description": "Deux cases cachées entre deux bords, et les deux chiffres voient les deux mêmes cases. La mine peut être à gauche ou à droite : c'est un vrai 50/50. Lisez <link>comment arrêter de deviner au Démineur</link> pour savoir quand on peut l'éviter."
     }
   },
   "backgroundSkinsPage": {
@@ -282,6 +423,7 @@
     "monthlyLeaderboards": "Classements mensuels",
     "myStats": "Mes stats",
     "howToPlay": "Comment jouer",
+    "patterns": "Patterns",
     "about": "À propos",
     "wins": "victoires",
     "best": "meilleur",
