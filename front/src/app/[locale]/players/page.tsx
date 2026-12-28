@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { getBestGames, getBestStats } from "@/lib/api";
-import { filterIndexablePlayers, generateAlternates, generateOgImages } from "@/lib/seo-config";
+import { generateAlternates, generateOgImages } from "@/lib/seo-config";
 import { generateLeaderboardJsonLd } from "@/lib/structured-data";
 import { formatTime } from "@/lib/dates";
 import { createPlayerSlug } from "@/lib/utils";
@@ -57,14 +57,15 @@ async function PlayersContent() {
     getBestGames(),
   ]);
 
-  const topByTime = bestStats.slice(0, 10);
+  // getBestStats() returns the players with the most time played, not the
+  // fastest ones, so the fastest times come from the best games.
+  const topByTime = bestGames.map((game) => ({ ...game, bestTime: game.time }));
   const topByWins = [...bestStats]
     .sort((a, b) => b.totalWin - a.totalWin)
     .slice(0, 10);
   const topByGames = [...bestStats]
     .sort((a, b) => b.totalGames - a.totalGames)
     .slice(0, 10);
-  const indexableCount = filterIndexablePlayers(bestStats).length;
 
   const jsonLd = generateLeaderboardJsonLd();
 
@@ -78,7 +79,7 @@ async function PlayersContent() {
       <header className="mb-8">
         <h1 className="text-4xl font-bold mb-4 text-gray-900">{t("title")}</h1>
         <p className="text-lg text-gray-600">
-          {t("subtitle", { count: indexableCount })}
+          {t("subtitle")}
         </p>
       </header>
 
@@ -158,8 +159,8 @@ interface LeaderboardSectionProps {
     userName: string;
     userPicture: string;
     bestTime?: number;
-    totalWin: number;
-    totalGames: number;
+    totalWin?: number;
+    totalGames?: number;
   }[];
   statKey: "bestTime" | "totalWin" | "totalGames";
   statLabel: string;
