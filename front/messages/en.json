@@ -97,12 +97,12 @@
     },
     "patterns": {
       "title": "Patterns to Learn First",
-      "intro": "These three patterns come back in almost every game. In each picture, the bottom row is already revealed, and so are the cells below it.",
+      "intro": "These three patterns come back in almost every game. In each picture, the bottom row is already revealed.",
       "legend": "🚩 = mine, ✓ = safe cell",
       "oneOne": {
         "title": "1-1 from a wall",
         "description": "The first 1 only touches the first two cells, so one of them is a mine. The second 1 touches the same two cells and a third one. Its mine is already in the first two, so the third cell is safe.",
-        "alt": "Numbers 1, 1, 2 starting from a wall. The third hidden cell from the wall is safe."
+        "alt": "Numbers 1, 1, 2, 1 starting from a wall. The third hidden cell from the wall is safe."
       },
       "oneTwoOne": {
         "title": "1-2-1",

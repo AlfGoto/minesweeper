@@ -96,12 +96,12 @@
     },
     "patterns": {
       "title": "Los patrones que debes aprender primero",
-      "intro": "Estos tres patrones aparecen en casi todas las partidas. En cada imagen, la fila de abajo ya está revelada, igual que las celdas que hay debajo.",
+      "intro": "Estos tres patrones aparecen en casi todas las partidas. En cada imagen, la fila de abajo ya está revelada.",
       "legend": "🚩 = mina, ✓ = celda segura",
       "oneOne": {
         "title": "1-1 desde un borde",
         "description": "El primer 1 solo toca las dos primeras celdas, así que una de ellas es una mina. El segundo 1 toca esas dos celdas y una tercera. Su mina ya está en las dos primeras, así que la tercera celda es segura.",
-        "alt": "Números 1, 1, 2 desde un borde. La tercera celda oculta desde el borde es segura."
+        "alt": "Números 1, 1, 2, 1 desde un borde. La tercera celda oculta desde el borde es segura."
       },
       "oneTwoOne": {
         "title": "1-2-1",

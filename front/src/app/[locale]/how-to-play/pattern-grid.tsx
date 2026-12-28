@@ -9,7 +9,13 @@ const two: Cell = { status: "revealed", value: 2 };
 
 /** Top row: hidden cells. Bottom row: the numbers. `safe` = columns of the top row. */
 const PATTERNS = {
-  oneOne: { columns: 3, wall: true, safe: [2], grid: [HIDDEN, HIDDEN, HIDDEN, one, one, two] },
+  // Mines are under the 2nd and 4th hidden cells, so every number is consistent.
+  oneOne: {
+    columns: 4,
+    wall: true,
+    safe: [2],
+    grid: [HIDDEN, HIDDEN, HIDDEN, HIDDEN, one, one, two, one],
+  },
   oneTwoOne: { columns: 3, wall: false, safe: [1], grid: [FLAG, HIDDEN, FLAG, one, two, one] },
   oneTwoTwoOne: {
     columns: 4,

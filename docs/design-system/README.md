@@ -14,7 +14,7 @@ The mini design system of **minesweeper.fr**. It formalizes what the site alread
 - **Three languages:** English, French, Spanish (next-intl). Every visible string comes from `messages/*.json`. Leave room: French and Spanish run ~20–30% longer than English.
 - **Names:** AlfCoins (one word, capital A and C). Skins have proper names ("Jade Temple"). "Grid" skins in the UI = cell skins in the code.
 - **Emoji:** allowed in the game. Skins use emojis for flags and bombs. Not used as icons in UI chrome. The win title is "You Won!" (no emoji).
-- **SEO pages** (`/skins`, `/skins/[skinName]`, `/skins/background/[skinName]`, `/how-to-play`, `/blog`): their texts, titles and structure are frozen. A redesign may change layout and visuals only.
+- **SEO pages** (`/skins`, `/skins/[skinName]`, `/skins/background/[skinName]`, `/blog`): their texts, titles and structure are frozen. A redesign may change layout and visuals only. `/how-to-play` was rewritten as a guide (#73, #74), so its texts may change when an issue asks for it.
 
 ## Visual foundations
 

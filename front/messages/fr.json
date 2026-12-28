@@ -96,12 +96,12 @@
     },
     "patterns": {
       "title": "Les motifs à connaître en premier",
-      "intro": "Ces trois motifs reviennent dans presque toutes les parties. Sur chaque image, la ligne du bas est déjà révélée, tout comme les cases en dessous.",
+      "intro": "Ces trois motifs reviennent dans presque toutes les parties. Sur chaque image, la ligne du bas est déjà révélée.",
       "legend": "🚩 = mine, ✓ = case sûre",
       "oneOne": {
         "title": "1-1 depuis un bord",
         "description": "Le premier 1 ne touche que les deux premières cases : l'une d'elles est une mine. Le deuxième 1 touche ces deux cases et une troisième. Sa mine est déjà dans les deux premières, donc la troisième case est sûre.",
-        "alt": "Chiffres 1, 1, 2 à partir d'un bord. La troisième case cachée depuis le bord est sûre."
+        "alt": "Chiffres 1, 1, 2, 1 à partir d'un bord. La troisième case cachée depuis le bord est sûre."
       },
       "oneTwoOne": {
         "title": "1-2-1",

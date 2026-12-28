@@ -344,7 +344,7 @@ async function HowToPlayContent({ locale }: { locale: string }) {
               </span>
             </li>
           </ul>
-          <p className="mt-4 text-gray-600">
+          <p className="mt-4 text-muted-foreground">
             {t.rich("strategy.glossary", {
               link: textLink("/blog/minesweeper-glossary"),
             })}
@@ -352,16 +352,16 @@ async function HowToPlayContent({ locale }: { locale: string }) {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-2xl font-semibold mb-4 text-gray-900">
+          <h2 className="text-2xl font-semibold mb-4 text-foreground">
             {t("patterns.title")}
           </h2>
-          <p className="text-gray-600">{t("patterns.intro")}</p>
-          <p className="mt-2 mb-6 text-gray-600">{t("patterns.legend")}</p>
+          <p className="text-muted-foreground">{t("patterns.intro")}</p>
+          <p className="mt-2 mb-6 text-muted-foreground">{t("patterns.legend")}</p>
           <div className="space-y-4">
             {(["oneOne", "oneTwoOne", "oneTwoTwoOne"] as const).map((pattern) => (
               <div
                 key={pattern}
-                className="flex flex-col items-start gap-4 rounded-lg border bg-gray-50 p-4 sm:flex-row sm:items-center"
+                className="flex flex-col items-start gap-4 rounded-lg border bg-background p-4 sm:flex-row sm:items-center"
               >
                 <div className="flex shrink-0 sm:w-44 sm:justify-center">
                   <PatternGrid
@@ -370,17 +370,17 @@ async function HowToPlayContent({ locale }: { locale: string }) {
                   />
                 </div>
                 <div>
-                  <h3 className="mb-2 text-lg font-semibold text-gray-900">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground">
                     {t(`patterns.${pattern}.title`)}
                   </h3>
-                  <p className="text-gray-600">
+                  <p className="text-muted-foreground">
                     {t(`patterns.${pattern}.description`)}
                   </p>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-6 text-gray-600">
+          <p className="mt-6 text-muted-foreground">
             {t.rich("patterns.more", {
               link: textLink("/blog/how-to-stop-guessing-minesweeper"),
             })}
