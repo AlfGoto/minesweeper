@@ -286,7 +286,8 @@
       "tab": "Mes actual",
       "viewAll": "Ver todo",
       "cta": "Gana una partida para entrar en la clasificación de este mes",
-      "endsIn": "Termina en {days}d {hours}h {minutes}m {seconds}s"
+      "endsIn": "Termina en {days}d {hours}h {minutes}m {seconds}s",
+      "endsInShort": "Termina en {days}d {hours}h"
     },
     "yourStats": "Tus estadísticas",
     "metaTitle": "Stats Buscaminas - Sigue tus partidas y mejores tiempos",
@@ -381,9 +382,9 @@
     "monthlyIndexTitle": "Clasificaciones mensuales - Buscaminas",
     "monthlyIndexDescription": "Top 3 de los jugadores de Buscaminas más rápidos de cada mes. Abre un mes para ver su top 100.",
     "monthlyIndexHeading": "Clasificaciones mensuales",
-    "monthlyIndexSubtitle": "Top 3 de cada mes, del más reciente al más antiguo (UTC).",
+    "monthlyIndexSubtitle": "La victoria más rápida de cada jugador, mes a mes.",
     "monthlyIndexBreadcrumb": "Mensual",
-    "viewAll": "Ver todo"
+    "monthlyIndexFull": "Clasificación completa"
   },
   "skinStatsPage": {
     "metaTitle": "Estadísticas de skins del buscaminas - Skins y fondos más jugados",

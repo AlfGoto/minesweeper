@@ -286,7 +286,8 @@
       "tab": "Mois en cours",
       "viewAll": "Voir tout",
       "cta": "Gagnez une partie pour entrer dans le classement de ce mois",
-      "endsIn": "Se termine dans {days}j {hours}h {minutes}m {seconds}s"
+      "endsIn": "Se termine dans {days}j {hours}h {minutes}m {seconds}s",
+      "endsInShort": "Se termine dans {days}j {hours}h"
     },
     "yourStats": "Vos statistiques",
     "metaTitle": "Stats Démineur - Suivez vos parties et meilleurs temps",
@@ -381,9 +382,9 @@
     "monthlyIndexTitle": "Classements mensuels - Démineur",
     "monthlyIndexDescription": "Top 3 des joueurs de Démineur les plus rapides de chaque mois. Ouvrez un mois pour voir son top 100.",
     "monthlyIndexHeading": "Classements mensuels",
-    "monthlyIndexSubtitle": "Top 3 de chaque mois, du plus récent au plus ancien (UTC).",
+    "monthlyIndexSubtitle": "La victoire la plus rapide de chaque joueur, mois par mois.",
     "monthlyIndexBreadcrumb": "Mensuel",
-    "viewAll": "Voir tout"
+    "monthlyIndexFull": "Classement complet"
   },
   "skinStatsPage": {
     "metaTitle": "Statistiques des skins du démineur - Skins et fonds les plus joués",
