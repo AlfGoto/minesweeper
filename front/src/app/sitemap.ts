@@ -15,6 +15,7 @@ export const revalidate = 86400; // 1 day
 // how-to-play, map, reddit, blog pages without a date). Update by hand, only
 // when one of these pages really changes.
 const STATIC_PAGES_LAST_MODIFIED = new Date("2026-11-23T00:00:00.000Z");
+const PATTERNS_LAST_MODIFIED = new Date("2026-12-28T00:00:00.000Z");
 
 function createEntries(
   path: string,
@@ -54,6 +55,7 @@ export function getStaticPages(): MetadataRoute.Sitemap {
   return [
     ...createEntries("", "weekly", 1),
     ...createEntries("/how-to-play", "monthly", 0.9, { lastModified: STATIC_PAGES_LAST_MODIFIED }),
+    ...createEntries("/patterns", "monthly", 0.85, { lastModified: PATTERNS_LAST_MODIFIED }),
     ...createEntries("/map", "weekly", 0.85, { lastModified: STATIC_PAGES_LAST_MODIFIED }),
     ...createEntries("/players", "daily", 0.9),
     ...createEntries("/stats", "daily", 0.9),

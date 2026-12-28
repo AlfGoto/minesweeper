@@ -114,7 +114,7 @@
         "description": "The mines are next to the two 2s. The cells next to the 1s are safe.",
         "alt": "Numbers 1, 2, 2, 1 in a row. Mines next to both 2s, safe cells next to the 1s."
       },
-      "more": "Want more, and what to do when logic is not enough? Read <link>how to win Minesweeper without guessing</link>."
+      "more": "See <all>all 26 Minesweeper patterns</all>, or read <link>how to win Minesweeper without guessing</link> for what to do when logic is not enough."
     },
     "faq": {
       "title": "Frequently Asked Questions",
@@ -149,6 +149,147 @@
       "sitemap": "Sitemap",
       "about": "About",
       "blog": "Blog"
+    }
+  },
+  "patternsPage": {
+    "breadcrumb": "Patterns",
+    "title": "Minesweeper Patterns: 26 Examples with Grids",
+    "metaDescription": "26 Minesweeper patterns with grids and short explanations: the corner 1, 1-1, 1-2, 1-2-1, 1-2-2-1, corners and reductions. Safe cell or mine?",
+    "intro": "A pattern is a group of numbers that always has the same answer. Learn to spot it, and you know where the mines are without counting every time. These 26 patterns go from the easiest to the hardest, and they work in every direction.",
+    "legend": "🚩 = mine, ✓ = safe cell. A plain green cell is not known yet. An empty revealed cell means its number does not matter here. A thick black line is the wall of the grid.",
+    "rules": "New to the game? Start with <link>how to play Minesweeper</link>.",
+    "playNow": "Play Minesweeper Now",
+    "groups": {
+      "basics": {
+        "title": "The basics",
+        "description": "One number is enough. Check these first, all the time."
+      },
+      "edge": {
+        "title": "Patterns on a straight edge",
+        "description": "The hidden cells are in a line above the numbers, and go on past the picture unless there is a wall."
+      },
+      "corners": {
+        "title": "Patterns around a corner",
+        "description": "The hidden cells turn around the numbers."
+      },
+      "across": {
+        "title": "Patterns across a row",
+        "description": "One number on each side of the same hidden cells."
+      },
+      "reduction": {
+        "title": "Reduction: subtract the mines you know",
+        "description": "Take the known mines away from each number. A pattern you already know often appears."
+      }
+    },
+    "patterns": {
+      "corner-1": {
+        "title": "The 1 on a corner",
+        "description": "The most important pattern. The 1 touches only one hidden cell, the corner of the hidden area, so that cell is the mine."
+      },
+      "all-mines": {
+        "title": "As many hidden cells as the number",
+        "description": "The 3 touches exactly three hidden cells. All three are mines. It works with any number."
+      },
+      "all-found": {
+        "title": "All mines already found",
+        "description": "The 1 already touches its mine. Every other hidden cell around it is safe."
+      },
+      "hole": {
+        "title": "The hole",
+        "description": "The 1 at the bottom touches only the cell in the hole, so it is a mine. The 1 on the side touches that same mine, so its other hidden cells are safe."
+      },
+      "1-1-wall": {
+        "title": "1-1 from a wall",
+        "description": "The first 1 touches only two hidden cells, so the mine is in one of them. The second 1 touches the same two, so its third cell is safe."
+      },
+      "1-1-open": {
+        "title": "1-1 next to an open cell",
+        "description": "Same logic as the wall: the first 1 has only two hidden cells left, because the cell on its left is open. The third cell of the second 1 is safe."
+      },
+      "1-2": {
+        "title": "1-2",
+        "description": "The two numbers share two cells, and the 1 allows only one mine there. The 2 needs another one: its far cell is a mine. The 1 then has its mine, so its far cell is safe."
+      },
+      "1-2-1": {
+        "title": "1-2-1",
+        "description": "The 1-2 pattern read from both sides. The mines are above the two 1s, and the cell above the 2 is safe."
+      },
+      "1-2-2-1": {
+        "title": "1-2-2-1",
+        "description": "Again 1-2 from both sides. The mines are above the two 2s, and the cells above the 1s are safe."
+      },
+      "2-3": {
+        "title": "2-3",
+        "description": "The 3 touches three hidden cells: all mines. The 2 already has two of them, so its far cell is safe."
+      },
+      "2-1-2": {
+        "title": "2-1-2",
+        "description": "The opposite of 1-2-1. There is one mine above the 1 and one at each end. The cells above the 2s are safe."
+      },
+      "2-1-1-2": {
+        "title": "2-1-1-2",
+        "description": "The 1s allow only one mine each, so each 2 has a mine above it and one on its outer side. The cells above the 1s are safe."
+      },
+      "2-2-wall": {
+        "title": "2-2 from a wall",
+        "description": "The first 2 touches only two hidden cells: both are mines. The second 2 has its two mines, so its third cell is safe."
+      },
+      "1-1-2-wall": {
+        "title": "1-1-2 from a wall",
+        "description": "The 1-1 makes the third cell safe. The 2 then has only two cells left: both are mines. The first 1 has its mine, so the cell in the corner is safe."
+      },
+      "1-1-1-1-2": {
+        "title": "1-1-1-1-2",
+        "description": "A chain. The 1-2 on the right gives a mine at the end and a safe cell above the third 1. That safe cell works like a wall, and gives another safe cell on the far left."
+      },
+      "1-1-turn": {
+        "title": "1-1 at a turn",
+        "description": "The first 1 touches only two hidden cells, and the second 1 touches them too. All the other cells of the second 1 are safe: three at once."
+      },
+      "1-4-turn": {
+        "title": "1-4 at a turn",
+        "description": "The 1 allows only one mine in the two shared cells. The 4 needs three more, and has exactly three other cells: all mines. The far cell of the 1 is safe."
+      },
+      "1-3-1-corner": {
+        "title": "1-3-1 around a corner",
+        "description": "Each 1 allows one mine in the two cells it shares with the 3. The third mine of the 3 must be in the corner. The far cells of the 1s are safe."
+      },
+      "2-2-2-corner": {
+        "title": "2-2-2 around a corner",
+        "description": "Each outer 2 has at least one mine in the two cells it shares with the middle 2. The middle 2 is then complete, so the corner is safe, and the far cells of the outer 2s are mines."
+      },
+      "1-2-1-corner": {
+        "title": "1-2-1 around an open corner",
+        "description": "The 2 touches only two pairs of cells, and each 1 allows one mine in its pair. So each pair has exactly one mine, and the far cells of the 1s are safe."
+      },
+      "1-1-across": {
+        "title": "1-1 across a row",
+        "description": "The 1 below touches only two hidden cells. The 1 above touches the same two, so its third cell is safe."
+      },
+      "1-2-across": {
+        "title": "1-2 across a row",
+        "description": "The 1 below allows only one mine in the two shared cells. The 2 above needs another one: its third cell is a mine."
+      },
+      "2-1-reduced": {
+        "title": "2-1 becomes 1-1",
+        "description": "The 2 already touches a known mine, so only one is left to find: it works like a 1. This is the 1-1 pattern, and the last cell is safe."
+      },
+      "2-2-reduced": {
+        "title": "2-2 becomes 1-2",
+        "description": "The first 2 already touches a known mine, so it works like a 1. This is the 1-2 pattern, and the last cell is a mine."
+      },
+      "2-3-2-reduced": {
+        "title": "2-3-2 becomes 1-2-1",
+        "description": "The known mine below touches the three numbers. Take one away from each: 2-3-2 becomes 1-2-1."
+      },
+      "2-3-3-2-reduced": {
+        "title": "2-3-3-2 becomes 1-2-2-1",
+        "description": "Each number touches one known mine below. Take one away from each: 2-3-3-2 becomes 1-2-2-1."
+      }
+    },
+    "guess": {
+      "title": "When no pattern helps",
+      "description": "Two hidden cells between two walls, and both numbers see the same two cells. The mine can be on either side: it is a real 50/50. Read <link>how to win Minesweeper without guessing</link> to know when a guess can be avoided."
     }
   },
   "backgroundSkinsPage": {
@@ -283,6 +424,7 @@
     "monthlyLeaderboards": "Monthly leaderboards",
     "myStats": "My Stats",
     "howToPlay": "How to Play",
+    "patterns": "Patterns",
     "about": "About",
     "wins": "wins",
     "best": "best",

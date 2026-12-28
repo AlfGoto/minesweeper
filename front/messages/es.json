@@ -113,7 +113,7 @@
         "description": "Las minas están junto a los dos 2. Las celdas junto a los 1 son seguras.",
         "alt": "Números 1, 2, 2, 1 en fila. Minas junto a los dos 2, celdas seguras junto a los 1."
       },
-      "more": "¿Quieres ir más lejos y saber qué hacer cuando la lógica no basta? Lee <link>cómo dejar de adivinar en Buscaminas</link>."
+      "more": "Mira <all>los 26 patrones del Buscaminas</all>, o lee <link>cómo dejar de adivinar en Buscaminas</link> para saber qué hacer cuando la lógica no basta."
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -148,6 +148,147 @@
       "sitemap": "Mapa del sitio",
       "about": "Acerca de",
       "blog": "Blog"
+    }
+  },
+  "patternsPage": {
+    "breadcrumb": "Patrones",
+    "title": "Patrones del Buscaminas: 26 ejemplos con cuadrículas",
+    "metaDescription": "26 patrones del Buscaminas con una cuadrícula y una explicación corta: el 1 en una esquina, 1-1, 1-2, 1-2-1, 1-2-2-1, esquinas y reducciones.",
+    "intro": "Un patrón es un grupo de números que siempre tiene la misma solución. Aprende a reconocerlo y sabrás dónde están las minas sin contar cada vez. Estos 26 patrones van del más fácil al más difícil y funcionan en todas las direcciones.",
+    "legend": "🚩 = mina, ✓ = celda segura. Una celda verde vacía todavía no se conoce. Una celda revelada vacía significa que su número no importa aquí. Una línea negra gruesa es el borde de la cuadrícula.",
+    "rules": "¿Acabas de empezar? Lee primero <link>cómo jugar al Buscaminas</link>.",
+    "playNow": "Jugar al Buscaminas",
+    "groups": {
+      "basics": {
+        "title": "Lo básico",
+        "description": "Basta con un solo número. Compruébalos primero, siempre."
+      },
+      "edge": {
+        "title": "Patrones en línea recta",
+        "description": "Las celdas ocultas forman una línea encima de los números y siguen fuera de la imagen, salvo si hay un borde."
+      },
+      "corners": {
+        "title": "Patrones en una esquina",
+        "description": "Las celdas ocultas giran alrededor de los números."
+      },
+      "across": {
+        "title": "Patrones a ambos lados de una fila",
+        "description": "Un número a cada lado de las mismas celdas ocultas."
+      },
+      "reduction": {
+        "title": "Reducción: resta las minas conocidas",
+        "description": "Resta a cada número las minas que ya conoces. A menudo aparece un patrón que ya sabes."
+      }
+    },
+    "patterns": {
+      "corner-1": {
+        "title": "El 1 en una esquina",
+        "description": "El patrón más importante. El 1 solo toca una celda oculta, la esquina de la zona oculta, así que esa celda es la mina."
+      },
+      "all-mines": {
+        "title": "Tantas celdas ocultas como el número",
+        "description": "El 3 toca exactamente tres celdas ocultas. Las tres son minas. Funciona con cualquier número."
+      },
+      "all-found": {
+        "title": "Todas las minas ya encontradas",
+        "description": "El 1 ya toca su mina. Todas las demás celdas ocultas a su alrededor son seguras."
+      },
+      "hole": {
+        "title": "El hueco",
+        "description": "El 1 de abajo solo toca la celda del hueco: es una mina. El 1 del lado toca esa misma mina, así que sus otras celdas ocultas son seguras."
+      },
+      "1-1-wall": {
+        "title": "1-1 desde un borde",
+        "description": "El primer 1 solo toca dos celdas ocultas: la mina está en una de ellas. El segundo 1 toca las mismas dos, así que su tercera celda es segura."
+      },
+      "1-1-open": {
+        "title": "1-1 junto a una celda abierta",
+        "description": "La misma lógica que con un borde: al primer 1 solo le quedan dos celdas ocultas, porque la celda de su izquierda está abierta. La tercera celda del segundo 1 es segura."
+      },
+      "1-2": {
+        "title": "1-2",
+        "description": "Los dos números comparten dos celdas, y el 1 solo permite una mina ahí. El 2 necesita otra: su celda más alejada es una mina. El 1 ya tiene su mina, así que su celda más alejada es segura."
+      },
+      "1-2-1": {
+        "title": "1-2-1",
+        "description": "El patrón 1-2 leído desde los dos lados. Las minas están encima de los dos 1, y la celda encima del 2 es segura."
+      },
+      "1-2-2-1": {
+        "title": "1-2-2-1",
+        "description": "Otra vez el 1-2 desde los dos lados. Las minas están encima de los dos 2, y las celdas encima de los 1 son seguras."
+      },
+      "2-3": {
+        "title": "2-3",
+        "description": "El 3 toca tres celdas ocultas: tres minas. El 2 ya tiene dos de ellas, así que su celda más alejada es segura."
+      },
+      "2-1-2": {
+        "title": "2-1-2",
+        "description": "Lo contrario del 1-2-1. Hay una mina encima del 1 y una en cada extremo. Las celdas encima de los 2 son seguras."
+      },
+      "2-1-1-2": {
+        "title": "2-1-1-2",
+        "description": "Cada 1 solo permite una mina, así que cada 2 tiene una mina encima y otra en su lado exterior. Las celdas encima de los 1 son seguras."
+      },
+      "2-2-wall": {
+        "title": "2-2 desde un borde",
+        "description": "El primer 2 solo toca dos celdas ocultas: dos minas. El segundo 2 ya tiene sus dos minas, así que su tercera celda es segura."
+      },
+      "1-1-2-wall": {
+        "title": "1-1-2 desde un borde",
+        "description": "El 1-1 hace segura la tercera celda. Al 2 solo le quedan dos celdas: dos minas. El primer 1 ya tiene su mina, así que la celda junto al borde es segura."
+      },
+      "1-1-1-1-2": {
+        "title": "1-1-1-1-2",
+        "description": "Una cadena. El 1-2 de la derecha da una mina en el extremo y una celda segura encima del tercer 1. Esa celda segura funciona como un borde y da otra celda segura a la izquierda del todo."
+      },
+      "1-1-turn": {
+        "title": "1-1 en una curva",
+        "description": "El primer 1 solo toca dos celdas ocultas, y el segundo 1 también las toca. Todas las demás celdas del segundo 1 son seguras: tres de golpe."
+      },
+      "1-4-turn": {
+        "title": "1-4 en una curva",
+        "description": "El 1 solo permite una mina en las dos celdas compartidas. El 4 necesita tres más y tiene exactamente otras tres celdas: tres minas. La celda más alejada del 1 es segura."
+      },
+      "1-3-1-corner": {
+        "title": "1-3-1 alrededor de una esquina",
+        "description": "Cada 1 permite una mina en las dos celdas que comparte con el 3. La tercera mina del 3 tiene que estar en la esquina. Las celdas más alejadas de los 1 son seguras."
+      },
+      "2-2-2-corner": {
+        "title": "2-2-2 alrededor de una esquina",
+        "description": "Cada 2 exterior tiene al menos una mina en las dos celdas que comparte con el 2 del medio. El 2 del medio queda completo: la esquina es segura, y las celdas más alejadas de los 2 exteriores son minas."
+      },
+      "1-2-1-corner": {
+        "title": "1-2-1 alrededor de una esquina abierta",
+        "description": "El 2 solo toca dos pares de celdas, y cada 1 permite una mina en su par. Hay exactamente una mina por par, y las celdas más alejadas de los 1 son seguras."
+      },
+      "1-1-across": {
+        "title": "1-1 a ambos lados de una fila",
+        "description": "El 1 de abajo solo toca dos celdas ocultas. El 1 de arriba toca las mismas dos, así que su tercera celda es segura."
+      },
+      "1-2-across": {
+        "title": "1-2 a ambos lados de una fila",
+        "description": "El 1 de abajo solo permite una mina en las dos celdas compartidas. El 2 de arriba necesita otra: su tercera celda es una mina."
+      },
+      "2-1-reduced": {
+        "title": "2-1 se convierte en 1-1",
+        "description": "El 2 ya toca una mina conocida y solo falta una: se lee como un 1. Es el patrón 1-1, y la última celda es segura."
+      },
+      "2-2-reduced": {
+        "title": "2-2 se convierte en 1-2",
+        "description": "El primer 2 ya toca una mina conocida, así que se lee como un 1. Es el patrón 1-2, y la última celda es una mina."
+      },
+      "2-3-2-reduced": {
+        "title": "2-3-2 se convierte en 1-2-1",
+        "description": "La mina conocida de abajo toca los tres números. Resta 1 a cada uno: 2-3-2 se convierte en 1-2-1."
+      },
+      "2-3-3-2-reduced": {
+        "title": "2-3-3-2 se convierte en 1-2-2-1",
+        "description": "Cada número toca una mina conocida abajo. Resta 1 a cada uno: 2-3-3-2 se convierte en 1-2-2-1."
+      }
+    },
+    "guess": {
+      "title": "Cuando ningún patrón ayuda",
+      "description": "Dos celdas ocultas entre dos bordes, y los dos números ven las mismas dos celdas. La mina puede estar a la izquierda o a la derecha: es un 50/50 de verdad. Lee <link>cómo dejar de adivinar en Buscaminas</link> para saber cuándo se puede evitar."
     }
   },
   "backgroundSkinsPage": {
@@ -282,6 +423,7 @@
     "monthlyLeaderboards": "Clasificaciones mensuales",
     "myStats": "Mis stats",
     "howToPlay": "Cómo jugar",
+    "patterns": "Patrones",
     "about": "Acerca de",
     "wins": "victorias",
     "best": "mejor",
