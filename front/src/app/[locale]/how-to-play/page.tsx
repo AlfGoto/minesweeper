@@ -169,6 +169,18 @@ export default function HowToPlayPage({
   return <HowToPlayContent locale={locale} />;
 }
 
+/** Same colors as the Green Grass skin (`skins/default.ts`), for numbers 1 to 8. */
+const NUMBER_COLORS = [
+  "text-blue-600",
+  "text-green-600",
+  "text-red-600",
+  "text-purple-600",
+  "text-yellow-600",
+  "text-pink-600",
+  "text-orange-600",
+  "text-gray-600",
+];
+
 async function HowToPlayContent({ locale }: { locale: string }) {
   const t = await getTranslations("howToPlayPage");
   const faqStructuredData = await getFaqStructuredData(locale);
@@ -264,25 +276,7 @@ async function HowToPlayContent({ locale }: { locale: string }) {
             {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
               <div
                 key={num}
-                className="flex aspect-square items-center justify-center rounded-lg bg-gray-100 border text-2xl font-bold"
-                style={{
-                  color:
-                    num === 1
-                      ? "#3b82f6"
-                      : num === 2
-                        ? "#22c55e"
-                        : num === 3
-                          ? "#ef4444"
-                          : num === 4
-                            ? "#8b5cf6"
-                            : num === 5
-                              ? "#eab308"
-                              : num === 6
-                                ? "#ec4899"
-                                : num === 7
-                                  ? "#f97316"
-                                  : "#6b7280",
-                }}
+                className={`flex aspect-square items-center justify-center rounded-lg bg-gray-100 border text-2xl font-bold ${NUMBER_COLORS[num - 1]}`}
               >
                 {num}
               </div>
