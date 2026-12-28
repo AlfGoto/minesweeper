@@ -95,12 +95,12 @@ async function MonthlyIndexContent({ locale }: { locale: string }) {
           return (
             <section
               key={month}
-              className="relative border-l-2 border-border pb-9 pl-[18px] md:grid md:pb-0 md:grid-cols-[168px_minmax(0,1fr)] md:border-l-0 md:pl-0"
+              className="relative border-l-2 border-border pb-9 pl-4.5 md:grid md:pb-0 md:grid-cols-[calc(var(--spacing)*42)_minmax(0,1fr)] md:border-l-0 md:pl-0"
             >
               {/* Mobile dot, on the month name */}
               <span
                 aria-hidden
-                className="absolute top-2 -left-[7px] size-3 rounded-full bg-primary ring-4 ring-background md:hidden"
+                className="absolute top-2 -left-1.75 size-3 rounded-full bg-primary ring-4 ring-background md:hidden"
               />
               <div className="mb-3 md:mb-0">
                 <h2 className="text-xl font-semibold text-foreground">
@@ -122,14 +122,14 @@ async function MonthlyIndexContent({ locale }: { locale: string }) {
                 {/* Desktop dot, centered on the 1st player row */}
                 <span
                   aria-hidden
-                  className="absolute top-5 -left-[7px] hidden size-3 rounded-full bg-primary ring-4 ring-background md:block"
+                  className="absolute top-5 -left-1.75 hidden size-3 rounded-full bg-primary ring-4 ring-background md:block"
                 />
                 <ol>
                   {players.map((game, index) => (
                     <li key={`${game.userId}-${index}`}>
                       <Link
                         href={`/players/${createPlayerSlug(game.userName, game.userId)}`}
-                        className="flex h-[52px] items-center gap-3 rounded-md hover:bg-accent"
+                        className="flex h-13 items-center gap-3 rounded-md hover:bg-accent"
                       >
                         <span className="w-4 shrink-0 font-medium tabular-nums text-muted-foreground">
                           {index + 1}
