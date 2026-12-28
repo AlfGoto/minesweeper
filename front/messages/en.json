@@ -382,7 +382,7 @@
     "monthlyIndexTitle": "Monthly Leaderboards - Minesweeper",
     "monthlyIndexDescription": "Top 3 fastest Minesweeper players of every month. Open a month to see its full top 100.",
     "monthlyIndexHeading": "Monthly leaderboards",
-    "monthlyIndexSubtitle": "Each player's fastest win, month by month.",
+    "monthlyIndexSubtitle": "Each player's fastest win, month by month (UTC).",
     "monthlyIndexBreadcrumb": "Monthly",
     "monthlyIndexFull": "Full leaderboard"
   },

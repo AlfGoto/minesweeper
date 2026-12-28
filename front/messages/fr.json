@@ -382,7 +382,7 @@
     "monthlyIndexTitle": "Classements mensuels - Démineur",
     "monthlyIndexDescription": "Top 3 des joueurs de Démineur les plus rapides de chaque mois. Ouvrez un mois pour voir son top 100.",
     "monthlyIndexHeading": "Classements mensuels",
-    "monthlyIndexSubtitle": "La victoire la plus rapide de chaque joueur, mois par mois.",
+    "monthlyIndexSubtitle": "La victoire la plus rapide de chaque joueur, mois par mois (UTC).",
     "monthlyIndexBreadcrumb": "Mensuel",
     "monthlyIndexFull": "Classement complet"
   },

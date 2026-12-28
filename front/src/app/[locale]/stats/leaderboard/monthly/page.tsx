@@ -103,7 +103,7 @@ async function MonthlyIndexContent({ locale }: { locale: string }) {
                 className="absolute top-2 -left-1.75 size-3 rounded-full bg-primary ring-4 ring-background md:hidden"
               />
               <div className="mb-3 md:mb-0">
-                <h2 className="text-xl font-semibold text-foreground">
+                <h2 className="text-2xl font-semibold text-foreground">
                   <Link href={href} className="hover:underline">
                     <span className="block first-letter:uppercase">{name}</span>
                     <span className="block text-sm font-normal text-muted-foreground">

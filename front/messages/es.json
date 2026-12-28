@@ -382,7 +382,7 @@
     "monthlyIndexTitle": "Clasificaciones mensuales - Buscaminas",
     "monthlyIndexDescription": "Top 3 de los jugadores de Buscaminas más rápidos de cada mes. Abre un mes para ver su top 100.",
     "monthlyIndexHeading": "Clasificaciones mensuales",
-    "monthlyIndexSubtitle": "La victoria más rápida de cada jugador, mes a mes.",
+    "monthlyIndexSubtitle": "La victoria más rápida de cada jugador, mes a mes (UTC).",
     "monthlyIndexBreadcrumb": "Mensual",
     "monthlyIndexFull": "Clasificación completa"
   },
