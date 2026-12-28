@@ -153,7 +153,7 @@
   "patternsPage": {
     "breadcrumb": "Patterns",
     "title": "Patterns du Démineur : 26 motifs expliqués avec grilles",
-    "metaDescription": "26 patterns du Démineur avec une grille et une explication courte : le 1 dans un angle, 1-1, 1-2, 1-2-1, 1-2-2-1, coins et réductions. Case sûre ou mine ?",
+    "metaDescription": "26 patterns du Démineur avec une grille et une explication courte : le 1 dans un angle, 1-1, 1-2, 1-2-1, 1-2-2-1, angles et réductions. Case sûre ou mine ?",
     "intro": "Un pattern (ou motif) est un groupe de chiffres qui a toujours la même solution. Apprenez à le repérer, et vous savez où sont les mines sans tout recompter. Ces 26 patterns vont du plus simple au plus difficile, et ils marchent dans tous les sens.",
     "legend": "🚩 = mine, ✓ = case sûre. Une case verte sans rien n'est pas encore connue. Une case révélée vide veut dire que son chiffre n'a pas d'importance ici. Un trait noir épais est le bord de la grille.",
     "rules": "Vous débutez ? Commencez par <link>les règles du Démineur</link>.",
