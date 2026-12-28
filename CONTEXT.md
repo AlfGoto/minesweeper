@@ -110,5 +110,9 @@ Totals for one skin across all players: games, wins, win rate, time played, best
 The `/skins` page, for everyone: every skin as a card with a live preview. Visitors see prices and a login banner; players also see their AlfCoins and unlock and select skins there.
 _Avoid_: Shop, gallery, catalog
 
+**Pattern**:
+A small arrangement of revealed numbers on a Minesweeper grid that always leads to the same safe cells and mines. The `/patterns` page shows each pattern with its solved grid.
+_Avoid_: Trick, shape
+
 **Design system**:
 The documented light-mode tokens and UI components of the site, excluding skins and game colors.
