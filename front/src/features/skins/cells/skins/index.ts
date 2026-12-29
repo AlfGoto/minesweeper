@@ -34,6 +34,7 @@ import { greenGardenSkin } from "./green-garden";
 import { blueLagoonSkin } from "./blue-lagoon";
 import { purpleParadeSkin } from "./purple-parade";
 import { beachSkin } from "./beach";
+import { sumiSkin } from "./sumi";
 
 export type {
   CellSkinDefinition,
@@ -136,6 +137,7 @@ export const CellSkins: Record<string, CellSkinDefinition> = {
   "green-garden": greenGardenSkin,
   "blue-lagoon": blueLagoonSkin,
   "purple-parade": purpleParadeSkin,
+  sumi: sumiSkin,
 };
 
 export const NonPublishedCellSkins: Record<string, CellSkinDefinition> = {};
