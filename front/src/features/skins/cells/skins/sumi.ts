@@ -21,7 +21,7 @@ const toStyle = (layers: Layer[]): CSSProperties => ({
   // The number, flag and bomb are painted: hide the text version, keep it for
   // copy, screen readers and the Open Graph image.
   color: "transparent",
-  // The ink blot (see getOverlayClass) replaces the default reveal and win animations.
+  // The soft fade (see getOverlayClass) replaces the default reveal and win animations.
   animation: "none",
 });
 
@@ -74,10 +74,10 @@ export const sumiSkin: CellSkinDefinition = {
     7: "text-neutral-950",
     8: "text-black",
   },
-  // In a game, an ink blot shrinks away when a cell is revealed.
+  // In a game, the grey wash quickly fades out when a cell is revealed.
   getOverlayClass: ({ cellStatus, cellValue, previewColumns }) =>
     cellStatus === "revealed" && cellValue !== "bomb" && !previewColumns
-      ? "before:pointer-events-none before:absolute before:inset-0 before:rounded-[46%_54%_50%_50%] before:bg-[#111111] before:opacity-0 before:content-[''] before:animate-[inkBlot_0.32s_ease-out] motion-reduce:before:animate-none"
+      ? "before:pointer-events-none before:absolute before:inset-0 before:bg-[#9a9a9a] before:opacity-0 before:content-[''] before:animate-[inkFade_0.15s_ease-out] motion-reduce:before:animate-none"
       : "",
   getOverlayStyle: ({
     row,
