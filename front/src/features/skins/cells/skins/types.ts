@@ -20,6 +20,8 @@ export type CellSkinPatternContext = {
   row: number;
   col: number;
   odd: boolean;
+  /** Columns of the small preview this cell is in. Not set on the real board. */
+  previewColumns?: number;
   cellValue: Cell["value"];
   cellStatus: Cell["status"];
   isHiddenOrFlagged: boolean;

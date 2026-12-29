@@ -25,7 +25,8 @@ export const cellsSkins = {
   "blue-lagoon": CHIP,
   "purple-parade": CHIP,
   classic: NORMAL,
-  beach: RARE
+  beach: RARE,
+  sumi: RARE
 }
 export const cellsSkinsNames = Object.keys(cellsSkins) as Array<keyof typeof cellsSkins>
 

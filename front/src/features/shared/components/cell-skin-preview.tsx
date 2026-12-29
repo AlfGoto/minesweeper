@@ -119,6 +119,7 @@ function SkinCell({
     row,
     col,
     odd,
+    previewColumns: gridSize,
     cellValue: cell.value,
     cellStatus: cell.status,
     isHiddenOrFlagged,

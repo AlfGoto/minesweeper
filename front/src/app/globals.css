@@ -128,6 +128,22 @@
   }
 }
 
+/* Sumi skin: the ink of a cell shrinks away when it is revealed. */
+@keyframes inkBlot {
+  0% {
+    opacity: 0.95;
+    transform: scale(1.25);
+  }
+  60% {
+    opacity: 0.7;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+}
+
 @keyframes flagFall {
   0% {
     transform: translateY(-20px);
