@@ -136,10 +136,10 @@ export const sumiSkin: CellSkinDefinition = {
   keywords: [
     "sumi minesweeper skin",
     "black and white minesweeper",
-    "ink minesweeper theme",
+    "ink minesweeper skin",
     "calligraphy minesweeper skin",
     "brush minesweeper design",
-    "grayscale minesweeper theme",
+    "grayscale minesweeper skin",
   ],
   faq: [
     {
@@ -168,10 +168,10 @@ export const sumiSkin: CellSkinDefinition = {
       keywords: [
         "skin démineur sumi",
         "démineur noir et blanc",
-        "thème démineur encre",
+        "skin démineur encre",
         "skin démineur calligraphie",
         "design démineur pinceau",
-        "thème démineur niveaux de gris",
+        "skin démineur niveaux de gris",
       ],
       faq: [
         {
@@ -200,10 +200,10 @@ export const sumiSkin: CellSkinDefinition = {
       keywords: [
         "skin buscaminas sumi",
         "buscaminas blanco y negro",
-        "tema buscaminas tinta",
+        "skin buscaminas tinta",
         "skin buscaminas caligrafía",
         "diseño buscaminas pincel",
-        "tema buscaminas escala de grises",
+        "skin buscaminas escala de grises",
       ],
       faq: [
         {
