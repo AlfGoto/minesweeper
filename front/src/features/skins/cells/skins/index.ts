@@ -115,18 +115,21 @@ export const getSkin = ({ skin, ...context }: GetSkinContext) => {
   };
 };
 
+/** This order is the display order. Keep the emoji skins last: add new skins above them. */
 export const CellSkins: Record<string, CellSkinDefinition> = {
   classic: classicSkin,
   flowerfloor: flowerfloorSkin,
   beach: beachSkin,
   igloo: iglooSkin,
   "minimal-zoned": minimalZonedSkin,
+  sumi: sumiSkin,
   default: defaultSkin,
   "inferno-hard": infernoHardSkin,
   "jade-temple": jadeTempleSkin,
   "paper-cutout": paperCutoutSkin,
   "void-orchid": voidOrchidSkin,
   antic: anticSkin,
+  // Emoji skins, always last.
   "emoji-tiles": emojiTilesSkin,
   "heart-tiles": heartTilesSkin,
   "laughing-faces": laughingFacesSkin,
@@ -137,7 +140,6 @@ export const CellSkins: Record<string, CellSkinDefinition> = {
   "green-garden": greenGardenSkin,
   "blue-lagoon": blueLagoonSkin,
   "purple-parade": purpleParadeSkin,
-  sumi: sumiSkin,
 };
 
 export const NonPublishedCellSkins: Record<string, CellSkinDefinition> = {};
