@@ -1,4 +1,4 @@
-# Minesweeper.fr
+# Minesweeper.fr 
 
 A free, competitive browser Minesweeper (20×20 grid, 30% bombs) where every game is played server-side, ranked worldwide, and rewards players with currency to unlock cosmetic skins.
 
