@@ -128,19 +128,13 @@
   }
 }
 
-/* Sumi skin: the ink of a cell shrinks away when it is revealed. */
-@keyframes inkBlot {
-  0% {
-    opacity: 0.95;
-    transform: scale(1.25);
+/* Sumi skin: the grey wash of a cell fades out when it is revealed. */
+@keyframes inkFade {
+  from {
+    opacity: 0.45;
   }
-  60% {
-    opacity: 0.7;
-    transform: scale(0.7);
-  }
-  100% {
+  to {
     opacity: 0;
-    transform: scale(0.2);
   }
 }
 
